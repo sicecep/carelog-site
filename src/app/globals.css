@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: `.dark` on <html>, set before paint by the theme script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Brand v2 tokens — light mode (default)
+ * All text/fill pairs verified ≥ 4.5:1 (WCAG AA).
+ * ------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --bg: #f8f7f2;
+  --bg-deep: #f1efe7;
+  --surface: #ffffff;
+  /* Card fill; section bands override it so cards always contrast with their band. */
+  --card: var(--surface);
+  --text: #333630;
+  --muted: #63655d;
+  --accent: #34483b;
+  --on-accent: #ffffff;
+  --accent-soft: #e7ece2;
+
+  /* Decorative only — never text, buttons, or control borders. */
+  --sage: #a8b7a0;
+  --hl: #d99a7b;
+
+  --hl-soft: #f8e6dc;
+  --hl-ink: #9a5536;
+  --lavender: #d9d4e8;
+  --lavender-soft: #ece8f4;
+  --lavender-ink: #4a3f73;
+
+  --border: #ece9e0;
+  --border-strong: #8a8c83;
+  --shadow-soft: 0 4px 16px rgb(52 72 59 / 0.06);
+
+  /* Category tints: pastel fill / ink text */
+  --tint-meal: #e7ece2;
+  --ink-meal: #34483b;
+  --tint-sleep: #ece8f4;
+  --ink-sleep: #4a3f73;
+  --tint-activity: #f8e6dc;
+  --ink-activity: #9a5536;
+  --tint-mood: #e3efdf;
+  --ink-mood: #2f5a26;
+  --tint-medication: #efebdd;
+  --ink-medication: #6a5418;
+  --tint-health: #f6e3e3;
+  --ink-health: #8a3a3a;
+  --tint-diaper: #e3f0ee;
+  --ink-diaper: #2a5a54;
+  --tint-learning: #e5ecf6;
+  --ink-learning: #2f4a73;
+  --tint-notes: #efeee8;
+  --ink-notes: #4a4c45;
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark mode — tints flip to deep fill + pastel ink (all ≥ 7:1).
+ * ------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --bg: #141815;
+  --bg-deep: #101311;
+  --surface: #1d221e;
+  --text: #ecede6;
+  --muted: #a9aba2;
+  --accent: #a8b7a0;
+  --on-accent: #1a231d;
+  --accent-soft: #2a372e;
+
+  --hl-soft: #3a2a22;
+  --hl-ink: #f8e6dc;
+  --lavender-soft: #2e2b3d;
+  --lavender-ink: #ece8f4;
+
+  --border: #2c322d;
+  --border-strong: #8a8c83;
+  --shadow-soft: 0 4px 16px rgb(0 0 0 / 0.25);
+
+  --tint-meal: #2a372e;
+  --ink-meal: #e7ece2;
+  --tint-sleep: #36324d;
+  --ink-sleep: #ece8f4;
+  --tint-activity: #623e2b;
+  --ink-activity: #f8e6dc;
+  --tint-mood: #274122;
+  --ink-mood: #e3efdf;
+  --tint-medication: #473e1b;
+  --ink-medication: #efebdd;
+  --tint-health: #592f2d;
+  --ink-health: #f6e3e3;
+  --tint-diaper: #24413c;
+  --ink-diaper: #e3f0ee;
+  --tint-learning: #27384d;
+  --ink-learning: #e5ecf6;
+  --tint-notes: #363933;
+  --ink-notes: #efeee8;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sage: var(--sage);
+  --color-hl: var(--hl);
+  --color-hl-soft: var(--hl-soft);
+  --color-hl-ink: var(--hl-ink);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-lavender-ink: var(--lavender-ink);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --shadow-soft: var(--shadow-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --radius-input: 16px;
+  --radius-entry: 18px;
+  --radius-card: 20px;
+  --radius-summary: 22px;
+  --radius-recipient: 24px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Section bands — the page is cream with a few tinted moments.
+ * Bands re-scope tokens, so components inside need no band-specific styles.
+ * ------------------------------------------------------------------------- */
+.band-base {
+  background: var(--bg);
+}
+
+.band-surface {
+  background: var(--surface);
+  --card: var(--bg);
+}
+
+.band-soft {
+  background: var(--accent-soft);
+}
+
+.band-lavender {
+  background: var(--lavender-soft);
+}
+
+.band-forest {
+  background: #34483b;
+  --text: #ffffff;
+  --muted: #e7ece2;
+  --accent: #ffffff;
+  --on-accent: #34483b;
+  --hl-ink: #f8e6dc;
+  --card: rgb(255 255 255 / 0.08);
+  --border: rgb(255 255 255 / 0.14);
+  --shadow-soft: none;
+  color: var(--text);
+}
+
+.dark .band-forest {
+  background: #26332a;
+  --text: #ecede6;
+  --muted: #c5ccc0;
+  --accent: #a8b7a0;
+  --on-accent: #1a231d;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchored sections below the sticky header. */
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
