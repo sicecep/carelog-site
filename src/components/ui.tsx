@@ -1,0 +1,130 @@
+import type { LucideIcon } from "lucide-react";
+import { ImageIcon } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+
+/** Shared pill button styles; min-h-14 = 56px touch target. */
+export const buttonPrimary =
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-on-accent shadow-soft transition hover:brightness-110 active:scale-[0.98]";
+
+export const buttonSecondary =
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold text-accent underline-offset-4 transition hover:underline";
+
+/** Card fill comes from `--card`, which each section band sets so cards always stand out. */
+export const cardBase = "rounded-card border border-border bg-card shadow-soft";
+
+export type BandTone = "base" | "surface" | "soft" | "lavender" | "forest";
+
+const BAND_CLASS: Record<BandTone, string> = {
+  base: "band-base",
+  surface: "band-surface",
+  soft: "band-soft",
+  lavender: "band-lavender",
+  forest: "band-forest",
+};
+
+/** Full-width section band with a centred content column. */
+export function Section({
+  id,
+  labelledBy,
+  tone = "base",
+  width = "max-w-6xl",
+  children,
+}: {
+  id?: string;
+  labelledBy: string;
+  tone?: BandTone;
+  width?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={BAND_CLASS[tone]}>
+      <div className={`mx-auto ${width} px-4 py-16 sm:px-6 lg:py-24`}>{children}</div>
+    </section>
+  );
+}
+
+export const ICON_STROKE = 1.75;
+
+export function Logo() {
+  return (
+    <span className="inline-flex items-baseline font-heading text-[22px] font-bold tracking-tight text-accent">
+      CareLog
+      <span aria-hidden="true" className="ml-0.5 inline-block size-2 rounded-full bg-hl" />
+    </span>
+  );
+}
+
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  lead,
+}: {
+  id: string;
+  eyebrow: ReactNode;
+  title: string;
+  lead?: string;
+}) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <p className="flex justify-center text-base font-semibold text-hl-ink">{eyebrow}</p>
+      <h2 id={id} className="mt-2 text-[22px] font-bold sm:text-[28px] lg:text-[32px]">
+        {title}
+      </h2>
+      {lead ? <p className="mt-3 text-base text-muted sm:text-lg">{lead}</p> : null}
+    </div>
+  );
+}
+
+/** Pastel tile holding a category icon; always render a text label next to it. */
+export function IconTile({
+  icon: Icon,
+  tint,
+  ink,
+  size = "md",
+}: {
+  icon: LucideIcon;
+  tint: string;
+  ink: string;
+  size?: "sm" | "md";
+}) {
+  const style: CSSProperties = { backgroundColor: tint, color: ink };
+  const box = size === "sm" ? "size-10 rounded-xl" : "size-12 rounded-2xl";
+  return (
+    <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center ${box}`} style={style}>
+      <Icon size={size === "sm" ? 20 : 24} strokeWidth={ICON_STROKE} />
+    </span>
+  );
+}
+
+/**
+ * Reserved slot for an illustration asset. Swap the placeholder for
+ * `<Image src={`/images/${file}`} … />` once the file lands in /public/images.
+ */
+export function ImageSlot({
+  file,
+  alt,
+  label,
+  aspect = "aspect-[4/3]",
+  children,
+}: {
+  file: string;
+  alt: string;
+  label: string;
+  aspect?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <figure
+      role="img"
+      aria-label={alt}
+      data-image-slot={file}
+      className={`relative flex ${aspect} w-full flex-col items-center justify-center gap-3 overflow-hidden rounded-recipient bg-accent-soft p-6 text-center`}
+    >
+      <ImageIcon aria-hidden="true" size={32} strokeWidth={ICON_STROKE} className="text-accent" />
+      <span className="text-base font-medium text-accent">{label}</span>
+      <code className="rounded-full bg-surface px-3 py-1 text-base text-muted">{file}</code>
+      {children}
+    </figure>
+  );
+}
