@@ -112,7 +112,6 @@ interface Dictionary {
     legal: string;
     privacy: string;
     terms: string;
-    soon: string;
     rights: (year: number) => string;
   };
   imagePlaceholder: string;
@@ -374,7 +373,6 @@ const id: Dictionary = {
     legal: "Legal",
     privacy: "Kebijakan Privasi",
     terms: "Syarat & Ketentuan",
-    soon: "segera",
     rights: (year) => `© ${year} ${companyName} · Carelog.id`,
   },
   imagePlaceholder: "Gambar segera hadir",
@@ -632,7 +630,6 @@ const en: Dictionary = {
     legal: "Legal",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
-    soon: "soon",
     rights: (year) => `© ${year} ${companyName} · Carelog.id`,
   },
   imagePlaceholder: "Image coming soon",

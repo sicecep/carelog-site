@@ -41,9 +41,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const t = dictionaries[locale];
     document.documentElement.lang = locale;
-    document.title = t.meta.title;
   }, [locale]);
 
   const value = useMemo(() => ({ locale, t: dictionaries[locale], setLocale }), [locale, setLocale]);

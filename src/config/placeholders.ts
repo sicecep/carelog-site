@@ -8,4 +8,7 @@ export const PLACEHOLDERS = {
   companyAddress: "[Alamat kantor]",
   supportEmail: "[halo@carelog.id]",
   backupFrequency: { id: "[setiap hari]", en: "[daily]" },
+  legalEffectiveDate: { id: "[tanggal berlaku]", en: "[effective date]" },
+  /** Days until data is permanently erased after account deletion. */
+  deletionPeriodDays: "[30]",
 } as const;

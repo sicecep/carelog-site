@@ -2,6 +2,7 @@
 
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { homeSection, ROUTES } from "@/config/routes";
 import { LOCALES } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useTheme } from "@/theme/theme";
@@ -63,10 +64,10 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
-    { href: `#${SECTION_IDS.features}`, label: t.nav.features },
-    { href: `#${SECTION_IDS.howItWorks}`, label: t.nav.howItWorks },
-    { href: `#${SECTION_IDS.audience}`, label: t.nav.audience },
-    { href: `#${SECTION_IDS.pricing}`, label: t.nav.pricing },
+    { href: homeSection(SECTION_IDS.features), label: t.nav.features },
+    { href: homeSection(SECTION_IDS.howItWorks), label: t.nav.howItWorks },
+    { href: homeSection(SECTION_IDS.audience), label: t.nav.audience },
+    { href: homeSection(SECTION_IDS.pricing), label: t.nav.pricing },
   ];
 
   useEffect(() => {
@@ -87,7 +88,7 @@ export function Header() {
         {t.nav.skipToContent}
       </a>
       <nav aria-label="Main" className="mx-auto flex h-18 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <a href="#top" className="mr-auto inline-flex min-h-12 items-center" aria-label="CareLog">
+        <a href={ROUTES.home} className="mr-auto inline-flex min-h-12 items-center" aria-label="CareLog">
           <Logo />
         </a>
 
@@ -107,7 +108,7 @@ export function Header() {
         <LanguageToggle />
         <ThemeToggle />
         <div className="hidden md:block">
-          <a href={`#${SECTION_IDS.pricing}`} className={buttonPrimary}>
+          <a href={homeSection(SECTION_IDS.pricing)} className={buttonPrimary}>
             {t.nav.cta}
           </a>
         </div>
@@ -144,7 +145,7 @@ export function Header() {
           </ul>
           <div className="mt-3 flex px-1 md:hidden">
             <div className="grow md:hidden">
-              <a href={`#${SECTION_IDS.pricing}`} onClick={close} className={`${buttonPrimary} w-full`}>
+              <a href={homeSection(SECTION_IDS.pricing)} onClick={close} className={`${buttonPrimary} w-full`}>
                 {t.nav.cta}
               </a>
             </div>
