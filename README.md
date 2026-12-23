@@ -27,6 +27,6 @@ The page is cream (`band-base`) with tinted moments set via `<Section tone="…"
 
 ## Placeholders — replace before launch
 
-- `src/config/placeholders.ts` — company name, city, address, support email, data location, backup frequency. These render on the page in `[brackets]`.
+- `src/config/placeholders.ts` — company name, address, support email (footer), backup frequency. These render on the page in `[brackets]`.
 - Copy claims to verify (see the `PLACEHOLDER` comment in `src/i18n/dictionary.ts`): offline logging, photo privacy, export/delete, no contract.
 - Legal pages (privacy, terms) are listed in the footer as "segera" until they exist.

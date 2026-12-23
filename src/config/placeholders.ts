@@ -5,9 +5,7 @@
  */
 export const PLACEHOLDERS = {
   companyName: "[PT Nama Perusahaan]",
-  companyCity: "[Kota]",
   companyAddress: "[Alamat kantor]",
   supportEmail: "[halo@carelog.id]",
-  dataLocation: { id: "[Indonesia]", en: "[Indonesia]" },
   backupFrequency: { id: "[setiap hari]", en: "[daily]" },
 } as const;

@@ -118,10 +118,10 @@ interface Dictionary {
   imagePlaceholder: string;
 }
 
-const { companyName, companyCity, supportEmail, dataLocation, backupFrequency } = PLACEHOLDERS;
+const { companyName, supportEmail, backupFrequency } = PLACEHOLDERS;
 
 // PLACEHOLDER claims to verify before launch: offline logging, photo privacy,
-// export/delete, no contract, server location, backup frequency.
+// export/delete, no contract, backup frequency.
 const id: Dictionary = {
   meta: {
     title: "CareLog — Laporan perawatan harian yang rapi dan bisa ditelusuri",
@@ -158,7 +158,7 @@ const id: Dictionary = {
     items: [
       "Tetap bisa mencatat tanpa sinyal",
       "Foto hanya untuk tim Anda",
-      `Data disimpan di ${dataLocation.id}`,
+      "Hanya data yang diperlukan",
       "Dalam Bahasa Indonesia",
     ],
   },
@@ -289,15 +289,21 @@ const id: Dictionary = {
   privacy: {
     eyebrow: "Privasi & keamanan data",
     title: "Data keluarga Anda tetap aman",
-    lead: "Dua pertanyaan yang selalu muncul: siapa yang bisa melihat foto anak saya, dan bagaimana kalau sinyal hilang?",
+    lead: "Pertanyaan yang selalu muncul: data apa saja yang disimpan, siapa yang bisa melihatnya, dan bagaimana kalau sinyal hilang?",
     items: [
-      { title: "Foto hanya untuk tim", body: "Tidak pernah tampil publik, dan bisa Anda hapus kapan saja." },
+      {
+        title: "Hanya data yang diperlukan",
+        body: "Dari terawat, kami hanya menyimpan foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan.",
+      },
+      {
+        title: "Aman dan hanya untuk tim",
+        body: "Data terawat disimpan dengan aman, hanya bisa dilihat tim yang Anda undang, dan tidak pernah tampil publik.",
+      },
       { title: "Tetap jalan tanpa sinyal", body: "Catatan tersinkron otomatis begitu kembali online." },
       {
         title: `Dicadangkan ${backupFrequency.id}`,
         body: "Satu hari yang buruk tidak menghapus riwayat berbulan-bulan.",
       },
-      { title: `Server di ${dataLocation.id}`, body: "Dekat dengan Anda, sehingga aplikasi tetap responsif." },
     ],
   },
   commitments: {
@@ -308,7 +314,6 @@ const id: Dictionary = {
       { title: "Harga terbuka", body: "Tanpa kontrak. Berhenti kapan saja." },
       { title: "Data milik Anda", body: "Ekspor atau hapus semua catatan kapan pun Anda mau." },
       { title: "Dibantu dalam Bahasa Indonesia", body: `Tanya langsung ke tim kami lewat ${supportEmail}.` },
-      { title: "Perusahaan yang jelas", body: `Dikelola oleh ${companyName}, ${companyCity}.` },
     ],
   },
   pricing: {
@@ -341,7 +346,7 @@ const id: Dictionary = {
     items: [
       {
         q: "Apakah foto anak atau orang tua saya aman?",
-        a: "Foto terawat hanya bisa dilihat oleh anggota tim yang Anda undang. Foto tidak pernah ditampilkan secara publik dan bisa Anda hapus kapan saja.",
+        a: "Aman. Dari terawat, CareLog hanya menyimpan foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan. Data ini disimpan dengan aman, hanya bisa dilihat anggota tim yang Anda undang, tidak pernah ditampilkan publik, dan bisa Anda hapus kapan saja.",
       },
       {
         q: "Apakah bisa dipakai tanpa internet?",
@@ -411,7 +416,7 @@ const en: Dictionary = {
     items: [
       "Keeps logging without signal",
       "Photos only for your team",
-      `Data stored in ${dataLocation.en}`,
+      "Only the data that's needed",
       "Fully in Bahasa Indonesia",
     ],
   },
@@ -542,15 +547,21 @@ const en: Dictionary = {
   privacy: {
     eyebrow: "Privacy & data security",
     title: "Your family's data stays safe",
-    lead: "Two questions always come up: who can see my child's photos, and what happens when the signal drops?",
+    lead: "The questions that always come up: what data is stored, who can see it, and what happens when the signal drops?",
     items: [
-      { title: "Photos only for your team", body: "Never shown publicly, and you can delete them any time." },
+      {
+        title: "Only the data that's needed",
+        body: "For each care recipient we store only a profile photo, date of birth, gender, weight, and height.",
+      },
+      {
+        title: "Safe and only for your team",
+        body: "Care recipient data is stored securely, visible only to the team you invite, and never shown publicly.",
+      },
       { title: "Works without signal", body: "Entries sync automatically once you're back online." },
       {
         title: `Backed up ${backupFrequency.en}`,
         body: "One bad day won't wipe out months of history.",
       },
-      { title: `Servers in ${dataLocation.en}`, body: "Close to you, so the app stays responsive." },
     ],
   },
   commitments: {
@@ -561,7 +572,6 @@ const en: Dictionary = {
       { title: "Transparent pricing", body: "No contracts. Cancel any time." },
       { title: "Your data is yours", body: "Export or delete all your logs whenever you want." },
       { title: "Support in Bahasa Indonesia", body: `Reach our team directly at ${supportEmail}.` },
-      { title: "A real company", body: `Operated by ${companyName}, ${companyCity}.` },
     ],
   },
   pricing: {
@@ -594,7 +604,7 @@ const en: Dictionary = {
     items: [
       {
         q: "Are photos of my child or parent safe?",
-        a: "Care recipient photos are visible only to team members you invite. They are never shown publicly, and you can delete them at any time.",
+        a: "Yes. For each care recipient, CareLog stores only a profile photo, date of birth, gender, weight, and height. This data is stored securely, visible only to team members you invite, never shown publicly, and you can delete it at any time.",
       },
       {
         q: "Does it work without internet?",

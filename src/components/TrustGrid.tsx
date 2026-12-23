@@ -2,12 +2,11 @@
 
 import {
   BadgeCheck,
-  Building2,
+  ClipboardList,
   DatabaseBackup,
   Download,
   Headset,
   Lock,
-  Server,
   ShieldCheck,
   WifiOff,
   type LucideIcon,
@@ -22,13 +21,13 @@ interface Visual {
 }
 
 const PRIVACY_VISUALS: Visual[] = [
-  { icon: Lock, tint: "var(--lavender-soft)", ink: "var(--lavender-ink)" },
+  { icon: ClipboardList, tint: "var(--lavender-soft)", ink: "var(--lavender-ink)" },
+  { icon: Lock, tint: "var(--tint-meal)", ink: "var(--ink-meal)" },
   { icon: WifiOff, tint: "var(--tint-diaper)", ink: "var(--ink-diaper)" },
   { icon: DatabaseBackup, tint: "var(--tint-learning)", ink: "var(--ink-learning)" },
-  { icon: Server, tint: "var(--tint-meal)", ink: "var(--ink-meal)" },
 ];
 
-const COMMITMENT_VISUALS: Visual[] = [BadgeCheck, Download, Headset, Building2].map((icon) => ({
+const COMMITMENT_VISUALS: Visual[] = [BadgeCheck, Download, Headset].map((icon) => ({
   icon,
   tint: "var(--accent-soft)",
   ink: "var(--ink-meal)",
@@ -60,7 +59,7 @@ function TrustGrid({
   return (
     <Section labelledBy={id} tone={tone}>
       <SectionHeading id={id} eyebrow={eyebrow} title={copy.title} lead={copy.lead} />
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${copy.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
         {copy.items.map((item, i) => {
           const v = visuals[i];
           return (
