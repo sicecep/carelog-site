@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { PLACEHOLDERS } from "@/config/placeholders";
+import { homeSection, ROUTES } from "@/config/routes";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { SECTION_IDS } from "./Header";
 import { Logo } from "./ui";
@@ -11,13 +13,15 @@ export function Footer({ year }: { year: number }) {
   const { t } = useLocale();
 
   const productLinks = [
-    { href: `#${SECTION_IDS.features}`, label: t.nav.features },
-    { href: `#${SECTION_IDS.howItWorks}`, label: t.nav.howItWorks },
-    { href: `#${SECTION_IDS.audience}`, label: t.nav.audience },
-    { href: `#${SECTION_IDS.pricing}`, label: t.nav.pricing },
+    { href: homeSection(SECTION_IDS.features), label: t.nav.features },
+    { href: homeSection(SECTION_IDS.howItWorks), label: t.nav.howItWorks },
+    { href: homeSection(SECTION_IDS.audience), label: t.nav.audience },
+    { href: homeSection(SECTION_IDS.pricing), label: t.nav.pricing },
   ];
-  // Legal pages are not written yet; listed as "soon" instead of linking to a 404.
-  const legalItems = [t.footer.privacy, t.footer.terms];
+  const legalLinks = [
+    { href: ROUTES.privacy, label: t.footer.privacy },
+    { href: ROUTES.terms, label: t.footer.terms },
+  ];
 
   return (
     <footer className="bg-bg-deep">
@@ -46,16 +50,18 @@ export function Footer({ year }: { year: number }) {
             <span>{PLACEHOLDERS.supportEmail}</span>
           </address>
         </div>
-        <div>
+        <nav aria-label={t.footer.legal}>
           <h2 className="text-base font-semibold">{t.footer.legal}</h2>
-          <ul className="mt-3 flex flex-col gap-2">
-            {legalItems.map((label) => (
-              <li key={label} className="text-base text-muted">
-                {label} · {t.footer.soon}
+          <ul className="mt-2">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
       </div>
       <div className="mx-auto max-w-6xl border-t border-border px-4 py-6 sm:px-6">
         <p className="text-base text-muted">{t.footer.rights(year)}</p>

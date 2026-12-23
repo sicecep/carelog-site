@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRight, CircleCheck, Languages, Lock, Server, WifiOff, type LucideIcon } from "lucide-react";
+import { ArrowRight, CircleCheck, Languages, Lock, ShieldCheck, WifiOff, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { CATEGORY_STYLES } from "./categories";
 import { SECTION_IDS } from "./Header";
 import { buttonPrimary, buttonSecondary, ICON_STROKE, IconTile, ImageSlot } from "./ui";
 
-const TRUST_ICONS: LucideIcon[] = [WifiOff, Lock, Server, Languages];
+const TRUST_ICONS: LucideIcon[] = [WifiOff, Lock, ShieldCheck, Languages];
 
 function FloatingBadge({ category, title, body, className }: {
   category: "medication" | "meal";

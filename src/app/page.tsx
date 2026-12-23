@@ -10,17 +10,14 @@ import { Pains } from "@/components/Pains";
 import { Pricing } from "@/components/Pricing";
 import { Steps } from "@/components/Steps";
 import { Commitments, Privacy } from "@/components/TrustGrid";
-
-/** Cached so the page stays static; refreshed whenever the cache revalidates. */
-async function getBuildYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
+import { PageTitle } from "@/i18n/PageTitle";
+import { getBuildYear } from "@/lib/buildYear";
 
 export default async function Home() {
   const year = await getBuildYear();
   return (
     <>
+      <PageTitle page="home" />
       <Header />
       <main id="main">
         <Hero />
