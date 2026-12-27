@@ -17,9 +17,17 @@ npm run build && npm start
 
 ## Illustrations
 
-Image slots render a placeholder (`ImageSlot` in `src/components/ui.tsx`) for:
+`ImageSlot` (`src/components/ui.tsx`) renders slots for
 `onboarding-01-connect.webp`, `onboarding-02-log.webp`, `onboarding-03-trust.webp`.
-Drop the files into `public/images/` and swap the placeholder for `next/image`.
+To add one: export it at 1200×900 WebP into `public/images/`, then list the file name in
+`READY_IMAGES` (`src/config/images.ts`). Unlisted files keep the placeholder.
+
+The hero illustration's vector source is `design/illustrations/onboarding-01-connect.svg`. Re-export it with:
+
+```bash
+rsvg-convert -w 1200 -h 900 design/illustrations/onboarding-01-connect.svg -o /tmp/hero.png
+cwebp -q 85 /tmp/hero.png -o public/images/onboarding-01-connect.webp
+```
 
 ## Section bands
 
