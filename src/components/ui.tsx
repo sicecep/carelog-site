@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 import { ImageIcon } from "lucide-react";
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
+import { IMAGE_BASE_PATH, READY_IMAGES } from "@/config/images";
 
 /** Shared pill button styles; min-h-14 = 56px touch target. */
 export const buttonPrimary =
@@ -97,23 +99,38 @@ export function IconTile({
   );
 }
 
+/** Slots render at most ~half the 1152px content width on desktop. */
+const IMAGE_SLOT_SIZES = "(min-width: 768px) 50vw, 100vw";
+
 /**
- * Reserved slot for an illustration asset. Swap the placeholder for
- * `<Image src={`/images/${file}`} … />` once the file lands in /public/images.
+ * Illustration slot. Renders the image from /public/images when the file is
+ * listed in READY_IMAGES; otherwise shows a labelled placeholder.
  */
 export function ImageSlot({
   file,
   alt,
   label,
   aspect = "aspect-[4/3]",
+  preload = false,
   children,
 }: {
   file: string;
   alt: string;
   label: string;
   aspect?: string;
+  /** Set for above-the-fold images (e.g. the hero). */
+  preload?: boolean;
   children?: ReactNode;
 }) {
+  if (READY_IMAGES.has(file)) {
+    return (
+      <div className={`relative ${aspect} w-full overflow-hidden rounded-recipient bg-accent-soft`}>
+        <Image src={`${IMAGE_BASE_PATH}/${file}`} alt={alt} fill sizes={IMAGE_SLOT_SIZES} preload={preload} className="object-cover dark:brightness-90" />
+        {children}
+      </div>
+    );
+  }
+
   return (
     <figure
       role="img"

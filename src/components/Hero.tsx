@@ -72,7 +72,7 @@ export function Hero() {
           </div>
 
           <div className="relative py-6 sm:px-4">
-            <ImageSlot file="onboarding-01-connect.webp" alt={t.hero.imageAlt} label={t.imagePlaceholder} />
+            <ImageSlot file="onboarding-01-connect.webp" alt={t.hero.imageAlt} label={t.imagePlaceholder} preload />
             <FloatingBadge
               category="medication"
               title={t.hero.floatMedication.title}
