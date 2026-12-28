@@ -22,11 +22,13 @@ npm run build && npm start
 To add one: export it at 1200×900 WebP into `public/images/`, then list the file name in
 `READY_IMAGES` (`src/config/images.ts`). Unlisted files keep the placeholder.
 
-The hero illustration's vector source is `design/illustrations/onboarding-01-connect.svg`. Re-export it with:
+The illustrations' vector sources live in `design/illustrations/`. Re-export them with:
 
 ```bash
-rsvg-convert -w 1200 -h 900 design/illustrations/onboarding-01-connect.svg -o /tmp/hero.png
-cwebp -q 85 /tmp/hero.png -o public/images/onboarding-01-connect.webp
+for f in design/illustrations/*.svg; do
+  n=$(basename "$f" .svg)
+  rsvg-convert -w 1200 -h 900 "$f" -o "/tmp/$n.png" && cwebp -q 85 "/tmp/$n.png" -o "public/images/$n.webp"
+done
 ```
 
 ## Section bands

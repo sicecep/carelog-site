@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#34483B" flood-opacity="0.16"/>
+    </filter>
+    <g id="icons" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g id="i-meal"><path d="M-14 -22 V22 M-22 -22 V-8 Q-14 2 -6 -8 V-22 M10 -1 V22"/><ellipse cx="10" cy="-12" rx="8" ry="11"/></g>
+    <g id="i-medication"><g transform="rotate(-45)"><rect x="-24" y="-12" width="48" height="24" rx="12"/><path d="M0 -12 V12"/></g></g>
+    <g id="i-activity"><rect x="-22" y="2" width="20" height="20" rx="3"/><rect x="2" y="2" width="20" height="20" rx="3"/><rect x="-10" y="-22" width="20" height="20" rx="3"/></g>
+    <g id="i-sleep"><path d="M6 -22 A22 22 0 1 0 22 10 A17 17 0 0 1 6 -22 Z"/></g>
+    <g id="i-diaper"><path d="M-24 -16 H24 V-6 Q24 20 0 20 Q-24 20 -24 -6 Z"/></g>
+    <g id="i-mood"><circle r="22"/><circle cx="-8" cy="-5" r="1.5"/><circle cx="8" cy="-5" r="1.5"/><path d="M-10 7 Q0 16 10 7"/></g>
+    <g id="i-health"><path d="M0 18 C-26 2 -24 -20 -10 -20 C-4 -20 0 -14 0 -10 C0 -14 4 -20 10 -20 C24 -20 26 2 0 18 Z"/></g>
+    <g id="i-learning"><path d="M-22 -16 Q-11 -20 0 -14 Q11 -20 22 -16 V18 Q11 14 0 20 Q-11 14 -22 18 Z M0 -14 V20"/></g>
+    <g id="i-notes"><rect x="-18" y="-22" width="36" height="44" rx="6"/><path d="M-9 -8 H9 M-9 2 H9 M-9 12 H3"/></g>
+    </g>
+  </defs>
+  <style>use { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }</style>
+
+  <!-- room -->
+  <rect width="1200" height="900" fill="#ECE8F4"/>
+  <rect y="770" width="1200" height="130" fill="#E2DDEE"/>
+  <circle cx="1110" cy="130" r="120" fill="#F8E6DC"/>
+  <ellipse cx="320" cy="778" rx="290" ry="36" fill="#F8E6DC"/>
+  <!-- wall clock -->
+  <circle cx="190" cy="210" r="58" fill="#FFFFFF"/>
+  <circle cx="190" cy="210" r="58" fill="none" stroke="#D9D4E8" stroke-width="8"/>
+  <path d="M190 210 V176 M190 210 L214 222" stroke="#34483B" stroke-width="7" stroke-linecap="round"/>
+  <!-- shelf + plant -->
+  <rect x="330" y="300" width="190" height="14" rx="7" fill="#4A3F73" opacity="0.5"/>
+  <rect x="352" y="254" width="40" height="46" rx="8" fill="#D99A7B"/>
+  <ellipse cx="364" cy="236" rx="11" ry="26" fill="#34483B" transform="rotate(-20 364 236)"/>
+  <ellipse cx="384" cy="232" rx="11" ry="28" fill="#A8B7A0" transform="rotate(18 384 232)"/>
+  <rect x="420" y="262" width="26" height="38" rx="4" fill="#A8B7A0"/>
+  <rect x="450" y="250" width="26" height="50" rx="4" fill="#F8F7F2"/>
+
+  <!-- toddler with blocks -->
+  <ellipse cx="150" cy="736" rx="60" ry="16" fill="#A8B7A0"/>
+  <path d="M106 730 C106 676 124 652 150 652 C176 652 194 676 194 730 Z" fill="#FFFFFF"/>
+  <circle cx="150" cy="612" r="38" fill="#D9A07E"/>
+  <path d="M138 578 Q150 560 162 576" fill="none" stroke="#333630" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="148" cy="610" r="4.5" fill="#333630"/>
+  <circle cx="170" cy="610" r="4.5" fill="#333630"/>
+  <circle cx="178" cy="626" r="7" fill="#D99A7B" opacity="0.6"/>
+  <path d="M152 630 Q162 638 172 630" fill="none" stroke="#333630" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="196" cy="700" r="11" fill="#D9A07E"/>
+  <rect x="206" y="712" width="36" height="36" rx="7" fill="#D99A7B"/>
+  <rect x="246" y="712" width="36" height="36" rx="7" fill="#A8B7A0"/>
+  <rect x="226" y="674" width="36" height="36" rx="7" fill="#4A3F73"/>
+
+  <!-- caregiver (same character as hero), holding phone -->
+  <g transform="translate(-440 60)">
+    <rect x="744" y="600" width="112" height="72" rx="18" fill="#34483B"/>
+    <circle cx="760" cy="404" r="19" fill="#333630"/>
+    <path d="M742 612 C742 530 766 494 800 494 C834 494 858 530 858 612 Z" fill="#A8B7A0"/>
+    <circle cx="800" cy="440" r="42" fill="#8F5A3E"/>
+    <path d="M756 442 C754 402 776 384 802 384 C828 384 846 404 846 436 C834 420 818 414 802 414 C784 414 766 424 756 442 Z" fill="#333630"/>
+    <circle cx="814" cy="446" r="4.5" fill="#333630"/>
+    <circle cx="834" cy="446" r="4.5" fill="#333630"/>
+    <circle cx="842" cy="462" r="7" fill="#D99A7B" opacity="0.55"/>
+    <path d="M810 462 Q821 471 833 462" fill="none" stroke="#333630" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M772 614 L896 614 Q914 614 914 632 L914 682 L884 682 L884 646 L772 646 Z" fill="#4A3F73"/>
+    <ellipse cx="902" cy="686" rx="24" ry="9" fill="#333630"/>
+    <path d="M846 526 C872 530 892 516 908 500" fill="none" stroke="#A8B7A0" stroke-width="26" stroke-linecap="round"/>
+    <rect x="898" y="434" width="38" height="64" rx="9" fill="#333630"/>
+    <rect x="903" y="440" width="28" height="50" rx="6" fill="#F8F7F2"/>
+    <rect x="907" y="446" width="9" height="9" rx="2" fill="#E7ECE2"/>
+    <rect x="918" y="446" width="9" height="9" rx="2" fill="#ECE8F4"/>
+    <rect x="907" y="457" width="9" height="9" rx="2" fill="#F8E6DC"/>
+    <rect x="918" y="457" width="9" height="9" rx="2" fill="#E3EFDF"/>
+    <circle cx="910" cy="500" r="13" fill="#8F5A3E"/>
+  </g>
+
+  <!-- connection -->
+  <path d="M500 492 C540 430 570 410 616 404" fill="none" stroke="#34483B" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <path d="M542 352 l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 Z" fill="#D99A7B"/>
+
+  <!-- enlarged app screen: log tiles -->
+  <g filter="url(#lift)"><rect x="620" y="80" width="480" height="740" rx="48" fill="#333630"/></g>
+  <rect x="636" y="96" width="448" height="708" rx="36" fill="#F8F7F2"/>
+  <circle cx="688" cy="160" r="24" fill="#F8E6DC"/>
+  <circle cx="688" cy="164" r="15" fill="#D9A07E"/>
+  <rect x="726" y="146" width="160" height="14" rx="7" fill="#333630" opacity="0.85"/>
+  <rect x="726" y="170" width="100" height="10" rx="5" fill="#A8B7A0"/>
+  <rect x="664" y="230" width="120" height="120" rx="18" fill="#E7ECE2"/>
+  <use href="#i-meal" transform="translate(724 290) scale(1.05)" stroke="#34483B"/>
+  <rect x="800" y="230" width="120" height="120" rx="18" fill="#EFEBDD"/>
+  <use href="#i-medication" transform="translate(860 290) scale(1.05)" stroke="#6A5418"/>
+  <rect x="936" y="230" width="120" height="120" rx="18" fill="#F8E6DC"/>
+  <use href="#i-activity" transform="translate(996 290) scale(1.05)" stroke="#9A5536"/>
+  <rect x="664" y="366" width="120" height="120" rx="18" fill="#ECE8F4"/>
+  <use href="#i-sleep" transform="translate(724 426) scale(1.05)" stroke="#4A3F73"/>
+  <rect x="800" y="366" width="120" height="120" rx="18" fill="#E3F0EE"/>
+  <use href="#i-diaper" transform="translate(860 426) scale(1.05)" stroke="#2A5A54"/>
+  <rect x="936" y="366" width="120" height="120" rx="18" fill="#E3EFDF"/>
+  <use href="#i-mood" transform="translate(996 426) scale(1.05)" stroke="#2F5A26"/>
+  <rect x="664" y="502" width="120" height="120" rx="18" fill="#F6E3E3"/>
+  <use href="#i-health" transform="translate(724 562) scale(1.05)" stroke="#8A3A3A"/>
+  <rect x="800" y="502" width="120" height="120" rx="18" fill="#E5ECF6"/>
+  <use href="#i-learning" transform="translate(860 562) scale(1.05)" stroke="#2F4A73"/>
+  <rect x="936" y="502" width="120" height="120" rx="18" fill="#EFEEE8"/>
+  <use href="#i-notes" transform="translate(996 562) scale(1.05)" stroke="#4A4C45"/>
+  <!-- selected state: ring + check (meal) -->
+  <rect x="666.5" y="232.5" width="115" height="115" rx="16" fill="none" stroke="#34483B" stroke-width="5"/>
+  <circle cx="770" cy="242" r="17" fill="#34483B"/>
+  <path d="M762 242 l5 5 l10 -10" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- tap ripple -->
+  <circle cx="724" cy="290" r="72" fill="none" stroke="#34483B" stroke-width="3" opacity="0.18"/>
+  <!-- summary row + save button -->
+  <rect x="664" y="642" width="392" height="76" rx="22" fill="#E7ECE2"/>
+  <circle cx="704" cy="680" r="22" fill="#34483B"/>
+  <use href="#i-meal" transform="translate(704 680) scale(0.55)" stroke="#FFFFFF"/>
+  <rect x="740" y="666" width="120" height="13" rx="6.5" fill="#333630" opacity="0.85"/>
+  <rect x="740" y="688" width="80" height="10" rx="5" fill="#63655D" opacity="0.5"/>
+  <rect x="664" y="734" width="392" height="52" rx="26" fill="#34483B"/>
+  <rect x="820" y="754" width="80" height="12" rx="6" fill="#FFFFFF" opacity="0.9"/>
+</svg>
