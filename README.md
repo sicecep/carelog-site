@@ -37,6 +37,13 @@ The page is cream (`band-base`) with tinted moments set via `<Section tone="…"
 
 ## Placeholders — replace before launch
 
-- `src/config/placeholders.ts` — company name, address, support email (footer), backup frequency. These render on the page in `[brackets]`.
-- Copy claims to verify (see the `PLACEHOLDER` comment in `src/i18n/dictionary.ts`): offline logging, photo privacy, export/delete, no contract.
-- Legal pages (`/kebijakan-privasi`, `/syarat-ketentuan`, copy in `src/i18n/legal.ts`) are plain-language **drafts** and show a draft notice; they need legal review (incl. UU PDP No. 27/2022). Fill `legalEffectiveDate` and `deletionPeriodDays` in the placeholders file.
+- `src/config/placeholders.ts`: company name, address and support email (footer and legal pages), and the legal effective date. They render on the page in `[brackets]`.
+- Legal pages (`/kebijakan-privasi`, `/syarat-ketentuan`, copy in `src/i18n/legal.ts`) are plain-language **drafts** and show a draft notice until legal review (incl. UU PDP No. 27/2022) signs them off. Remove `legalUi.draftNotice` once approved.
+
+Confirmed facts (backup frequency, 30-day deletion, site URL) live in `src/config/site.ts`.
+
+## SEO and sharing
+
+- `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt` from `SITE_URL` and `ROUTES`. Add new pages to the sitemap.
+- `src/app/opengraph-image.png` (1200×630) is the link preview for WhatsApp and social media; it's used as the Twitter card too. Its source is `design/og/og-image.html`: serve the repo root (e.g. `python3 -m http.server`), open the file at a 1200×630 viewport, and screenshot it.
+- Visitor stats use Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`): cookie-free and aggregate only, as stated in the privacy policy. It only collects data when deployed on Vercel with **Analytics** enabled in the project dashboard.
