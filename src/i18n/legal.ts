@@ -1,4 +1,5 @@
 import { PLACEHOLDERS } from "@/config/placeholders";
+import { DATA_POLICY } from "@/config/site";
 import type { Locale } from "./dictionary";
 
 /**
@@ -33,7 +34,8 @@ export interface LegalUi {
   draftNotice: string;
 }
 
-const { companyName, supportEmail, backupFrequency, legalEffectiveDate, deletionPeriodDays } = PLACEHOLDERS;
+const { companyName, supportEmail, legalEffectiveDate } = PLACEHOLDERS;
+const { backupFrequency, deletionPeriodDays } = DATA_POLICY;
 
 const RECIPIENT_DATA_ID = "foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan";
 const RECIPIENT_DATA_EN = "profile photo, date of birth, gender, weight, and height";

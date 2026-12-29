@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { dictionaries, DEFAULT_LOCALE } from "@/i18n/dictionary";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { SITE_NAME, SITE_URL } from "@/config/site";
 import { themeInitScript } from "@/theme/theme";
 import "./globals.css";
 
@@ -24,14 +25,19 @@ const defaultMeta = dictionaries[DEFAULT_LOCALE].meta;
 export const metadata: Metadata = {
   title: defaultMeta.title,
   description: defaultMeta.description,
-  metadataBase: new URL("https://carelog.id"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: defaultMeta.title,
     description: defaultMeta.description,
-    siteName: "CareLog",
+    siteName: SITE_NAME,
     locale: "id_ID",
     alternateLocale: ["en_US"],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultMeta.title,
+    description: defaultMeta.description,
   },
 };
 

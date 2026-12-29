@@ -1,4 +1,5 @@
 import { PLACEHOLDERS } from "@/config/placeholders";
+import { DATA_POLICY } from "@/config/site";
 
 export const LOCALES = ["id", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -117,10 +118,9 @@ interface Dictionary {
   imagePlaceholder: string;
 }
 
-const { companyName, supportEmail, backupFrequency } = PLACEHOLDERS;
+const { companyName, supportEmail } = PLACEHOLDERS;
+const { backupFrequency } = DATA_POLICY;
 
-// PLACEHOLDER claims to verify before launch: offline logging, photo privacy,
-// export/delete, no contract, backup frequency.
 const id: Dictionary = {
   meta: {
     title: "CareLog — Laporan perawatan harian yang rapi dan bisa ditelusuri",
