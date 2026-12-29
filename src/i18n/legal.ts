@@ -83,6 +83,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
               ],
             },
             "Kami tidak meminta foto lain dari terawat selain foto profil.",
+            "Di situs carelog.id, kami memakai statistik kunjungan tanpa cookie (Vercel Web Analytics) untuk tahu halaman mana yang dibaca. Datanya hanya berupa angka gabungan dan tidak bisa dipakai untuk mengenali Anda.",
           ],
         },
         {
@@ -212,6 +213,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
               ],
             },
             "We don't ask for any photos of the care recipient other than a profile photo.",
+            "On the carelog.id website, we use cookie-free visit statistics (Vercel Web Analytics) to see which pages are read. It only produces combined numbers and can't be used to identify you.",
           ],
         },
         {
