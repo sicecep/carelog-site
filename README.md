@@ -45,5 +45,5 @@ Confirmed facts (backup frequency, 30-day deletion, site URL) live in `src/confi
 ## SEO and sharing
 
 - `src/app/sitemap.ts` and `src/app/robots.ts` generate `/sitemap.xml` and `/robots.txt` from `SITE_URL` and `ROUTES`. Add new pages to the sitemap.
-- `src/app/opengraph-image.png` (1200×630) is the link preview for WhatsApp and social media; it's used as the Twitter card too. Its source is `design/og/og-image.html`: serve the repo root (e.g. `python3 -m http.server`), open the file at a 1200×630 viewport, and screenshot it.
+- `public/images/og-image.png` (1200×630) is the link preview for WhatsApp and social media, set on every page via `pageMetadata()` in `src/config/metadata.ts`. Its source is `design/og/og-image.html`: serve the repo root (e.g. `python3 -m http.server`), open the file at a 1200×630 viewport, and screenshot it.
 - Visitor stats use Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`): cookie-free and aggregate only, as stated in the privacy policy. It only collects data when deployed on Vercel with **Analytics** enabled in the project dashboard.
