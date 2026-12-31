@@ -11,7 +11,7 @@ const buttonOutline =
 export function Pricing() {
   const { t } = useLocale();
   return (
-    <Section id={SECTION_IDS.pricing} labelledBy="pricing-title" tone="surface">
+    <Section id={SECTION_IDS.pricing} labelledBy="pricing-title">
       <SectionHeading id="pricing-title" title={t.pricing.title} lead={t.pricing.lead} />
       <ul className="mt-10 grid gap-5 md:grid-cols-2">
         {t.pricing.plans.map((plan, i) => {

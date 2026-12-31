@@ -11,7 +11,7 @@ const AUDIENCE_IMAGES = ["onboarding-01-connect.webp", "onboarding-02-log.webp",
 export function Audience() {
   const { t } = useLocale();
   return (
-    <Section id={SECTION_IDS.audience} labelledBy="audience-title" tone="soft">
+    <Section id={SECTION_IDS.audience} labelledBy="audience-title">
       <SectionHeading id="audience-title" title={t.audience.title} lead={t.audience.lead} />
       <ul className="mt-12 flex flex-col gap-14 lg:gap-20">
         {t.audience.items.map((item, i) => {

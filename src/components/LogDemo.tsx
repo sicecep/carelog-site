@@ -42,7 +42,7 @@ export function LogDemo() {
   ].slice(0, MAX_RECENT_ENTRIES);
 
   return (
-    <Section id={SECTION_IDS.demo} labelledBy="demo-title" tone="soft">
+    <Section id={SECTION_IDS.demo} labelledBy="demo-title">
       <SectionHeading id="demo-title" title={t.demo.title} lead={t.demo.lead} />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start">

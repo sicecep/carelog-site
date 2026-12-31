@@ -86,7 +86,7 @@ export function Offline() {
   const { t } = useLocale();
   const o = t.offline;
   return (
-    <Section labelledBy="offline-title" tone="lavender">
+    <Section labelledBy="offline-title">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
         <SectionHeading id="offline-title" title={o.title} lead={o.lead} />
         <SignalDemo />

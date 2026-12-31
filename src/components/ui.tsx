@@ -14,7 +14,7 @@ export const buttonSecondary =
 /** Card fill comes from `--card`, which each section band sets so cards always stand out. */
 export const cardBase = "rounded-card border border-border bg-card shadow-soft";
 
-export type BandTone = "base" | "surface" | "soft" | "lavender" | "forest";
+export type BandTone = "base" | "surface" | "soft" | "lavender" | "forest" | "terracotta";
 
 const BAND_CLASS: Record<BandTone, string> = {
   base: "band-base",
@@ -22,6 +22,7 @@ const BAND_CLASS: Record<BandTone, string> = {
   soft: "band-soft",
   lavender: "band-lavender",
   forest: "band-forest",
+  terracotta: "band-terracotta",
 };
 
 /** Full-width section band with a centred content column. */
