@@ -7,7 +7,7 @@ const SHARE_IMAGE = {
   url: `${IMAGE_BASE_PATH}/og-image.png`,
   width: 1200,
   height: 630,
-  alt: "CareLog — Catatan rapi, pengasuh terarah, hati tenang. Ilustrasi orang tua di kantor yang terhubung dengan pengasuh dan anak di rumah.",
+  alt: "CareLog — Kabar hari ini, tanpa menggulir chat. Ilustrasi orang tua di kantor yang terhubung dengan pengasuh dan anak di rumah.",
 };
 
 /**
