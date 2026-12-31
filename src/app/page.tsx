@@ -1,15 +1,15 @@
-import { AppFlow } from "@/components/AppFlow";
 import { Audience } from "@/components/Audience";
+import { Compare } from "@/components/Compare";
 import { Faq } from "@/components/Faq";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Incident } from "@/components/Incident";
 import { LogDemo } from "@/components/LogDemo";
-import { Pains } from "@/components/Pains";
+import { Offline } from "@/components/Offline";
 import { Pricing } from "@/components/Pricing";
 import { Steps } from "@/components/Steps";
-import { Commitments, Privacy } from "@/components/TrustGrid";
 import { PageTitle } from "@/i18n/PageTitle";
 import { getBuildYear } from "@/lib/buildYear";
 
@@ -21,13 +21,12 @@ export default async function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <Compare />
         <LogDemo />
-        <Pains />
+        <Incident />
         <Audience />
-        <AppFlow />
+        <Offline />
         <Steps />
-        <Privacy />
-        <Commitments />
         <Pricing />
         <Faq />
         <FinalCta />

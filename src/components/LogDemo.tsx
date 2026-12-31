@@ -4,9 +4,10 @@ import { Check, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CATEGORY_KEYS, type CategoryKey } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { CATEGORY_STYLES, ROLE_STYLES } from "./categories";
+import { CATEGORY_STYLES } from "./categories";
+import { Entry } from "./Entry";
 import { SECTION_IDS } from "./Header";
-import { cardBase, ICON_STROKE, IconTile, Section, SectionHeading } from "./ui";
+import { cardBase, ICON_STROKE, Section, SectionHeading } from "./ui";
 
 const MAX_RECENT_ENTRIES = 5;
 
@@ -42,7 +43,7 @@ export function LogDemo() {
 
   return (
     <Section id={SECTION_IDS.demo} labelledBy="demo-title" tone="soft">
-      <SectionHeading id="demo-title" eyebrow={t.demo.eyebrow} title={t.demo.title} lead={t.demo.lead} />
+      <SectionHeading id="demo-title" title={t.demo.title} lead={t.demo.lead} />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start">
         {/* Quick-log grid */}
@@ -131,7 +132,7 @@ export function LogDemo() {
                 return (
                   <li
                     key={key}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-input px-3 text-base font-semibold"
+                    className="enter inline-flex min-h-11 items-center gap-2 rounded-input px-3 text-base font-semibold"
                     style={{ backgroundColor: tint, color: ink }}
                   >
                     <Icon aria-hidden="true" size={18} strokeWidth={ICON_STROKE} />
@@ -143,30 +144,11 @@ export function LogDemo() {
 
             <h4 className="mt-6 text-base font-semibold text-muted">{t.demo.recentTitle}</h4>
             <ol className="mt-3 flex flex-col gap-2">
-              {recent.map((entry) => {
-                const style = CATEGORY_STYLES[entry.category];
-                const role = ROLE_STYLES[entry.role];
-                return (
-                  <li key={entry.id} className="flex items-center gap-3 rounded-entry bg-bg p-3">
-                    <IconTile icon={style.icon} tint={style.tint} ink={style.ink} size="sm" />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-base font-semibold">
-                        {t.categories[entry.category]}
-                        <span className="font-normal text-muted"> · {entry.note}</span>
-                      </p>
-                      <p className="flex flex-wrap items-center gap-x-2 text-base text-muted">
-                        <span>{entry.time}</span>
-                        <span
-                          className="rounded-full px-2 font-medium"
-                          style={{ backgroundColor: role.tint, color: role.ink }}
-                        >
-                          {entry.by} · {t.roles[entry.role]}
-                        </span>
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
+              {recent.map((entry) => (
+                <li key={entry.id} className="enter">
+                  <Entry entry={entry} categoryLabel={t.categories[entry.category]} roleLabel={t.roles[entry.role]} />
+                </li>
+              ))}
             </ol>
           </div>
         </div>
