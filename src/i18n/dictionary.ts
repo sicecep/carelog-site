@@ -26,7 +26,6 @@ interface TitledItem {
 }
 
 interface SectionCopy {
-  eyebrow: string;
   title: string;
   lead: string;
 }
@@ -47,19 +46,16 @@ interface Dictionary {
     skipToContent: string;
   };
   hero: {
-    eyebrow: string;
-    titleLead: string;
-    titleHighlight: string;
+    title: string;
     lead: string;
     primaryCta: string;
     secondaryCta: string;
-    checks: string[];
-    imageAlt: string;
-    floatMedication: TitledItem;
-    floatMeal: TitledItem;
+    terms: string;
+    sampleLabel: string;
   };
-  trustStrip: { label: string; items: string[] };
-  demo: SectionCopy & {
+  demo: {
+    title: string;
+    lead: string;
     gridLabel: string;
     tapHint: string;
     logged: string;
@@ -78,21 +74,49 @@ interface Dictionary {
   categories: Record<CategoryKey, string>;
   roles: Record<Role, string>;
   seedEntries: { time: string; category: CategoryKey; note: string; by: string; role: Role }[];
-  pains: SectionCopy & {
-    via: string;
+  compare: {
+    title: string;
+    lead: string;
+    sampleLabel: string;
+    chatTitle: string;
+    chatMembers: string;
+    chat: { from: string; time: string; text: string; mine?: boolean; match?: boolean }[];
+    logTitle: string;
+    matchNote: string;
     items: { pain: string; fix: string }[];
-    incidentsTitle: string;
-    incidentsBody: string;
+  };
+  incident: {
+    title: string;
+    lead: string;
+    sampleLabel: string;
+    kindLabel: string;
+    kind: string;
+    day: string;
+    time: string;
+    note: string;
+    by: string;
+    fields: { when: string; who: string; what: string };
+    typesLabel: string;
     incidents: { fall: string; injury: string; behavior: string };
   };
-  audience: SectionCopy & { items: { title: string; body: string; points: string[] }[] };
-  flow: SectionCopy & {
-    tabs: TitledItem[];
-    rows: { eyebrow: string; title: string; body: string; points: string[]; imageAlt: string }[];
+  audience: SectionCopy & {
+    items: { title: string; body: string; points: string[]; imageAlt: string }[];
   };
-  steps: SectionCopy & { items: TitledItem[]; cta: string };
-  privacy: SectionCopy & { items: TitledItem[] };
-  commitments: SectionCopy & { items: TitledItem[] };
+  offline: {
+    title: string;
+    lead: string;
+    sampleLabel: string;
+    goOffline: string;
+    goOnline: string;
+    statusOnline: string;
+    statusOffline: string;
+    pending: string;
+    synced: string;
+    entries: { time: string; category: CategoryKey; note: string }[];
+    privacyTitle: string;
+    items: TitledItem[];
+  };
+  steps: SectionCopy & { items: TitledItem[]; cta: string; screensTitle: string; screens: TitledItem[] };
   pricing: SectionCopy & {
     plans: {
       name: string;
@@ -103,8 +127,9 @@ interface Dictionary {
       cta: string;
       badge?: string;
     }[];
+    terms: TitledItem[];
   };
-  faq: { eyebrow: string; title: string; items: { q: string; a: string }[] };
+  faq: { title: string; items: { q: string; a: string }[] };
   finalCta: { title: string; lead: string; cta: string };
   footer: {
     tagline: string;
@@ -128,7 +153,7 @@ const id: Dictionary = {
       "CareLog menggantikan obrolan WhatsApp yang berantakan dengan catatan perawatan harian yang terstruktur untuk orang tua, pengasuh, ART, dan perawat lansia.",
   },
   nav: {
-    features: "Fitur",
+    features: "Kenapa CareLog",
     howItWorks: "Cara Kerja",
     audience: "Untuk Siapa",
     pricing: "Harga",
@@ -141,30 +166,16 @@ const id: Dictionary = {
     skipToContent: "Langsung ke konten",
   },
   hero: {
-    eyebrow: "Untuk keluarga yang saling menjaga",
-    titleLead: "Catatan rapi, pengasuh terarah,",
-    titleHighlight: "hati tenang.",
-    lead: "Tidak perlu lagi menggulir ratusan chat WhatsApp untuk tahu jam berapa anak makan atau Ibu sudah minum obat. CareLog merangkum semuanya dalam satu catatan harian yang rapi.",
-    primaryCta: "Coba Sekarang",
-    secondaryCta: "Lihat Contoh Laporan",
-    checks: ["Gratis untuk mulai", "Tanpa kartu kredit", "Mudah untuk pengasuh"],
-    imageAlt: "Orang tua di kantor tetap terhubung dengan anak di rumah lewat CareLog",
-    floatMedication: { title: "Obat sudah diberikan", body: "11.30 · Mbak Sri" },
-    floatMeal: { title: "3x Makan hari ini", body: "Terakhir 12.10" },
-  },
-  trustStrip: {
-    label: "Kenapa keluarga memilih CareLog",
-    items: [
-      "Tetap bisa mencatat tanpa sinyal",
-      "Foto hanya untuk tim Anda",
-      "Hanya data yang diperlukan",
-      "Dalam Bahasa Indonesia",
-    ],
+    title: "Kabar hari ini, tanpa menggulir chat.",
+    lead: "Pengasuh mencatat makan, obat, dan tidur anak atau orang tua Anda dengan satu ketukan. Anda tinggal membaca ringkasannya.",
+    primaryCta: "Mulai Gratis",
+    secondaryCta: "Coba demonya",
+    terms: "Gratis untuk mulai · Tanpa kartu kredit · Foto hanya untuk tim Anda",
+    sampleLabel: "Contoh laporan harian",
   },
   demo: {
-    eyebrow: "Coba langsung",
     title: "Catat dalam satu ketukan",
-    lead: "Ketuk kategori di bawah seperti pengasuh mencatat di aplikasi. Ringkasan harian langsung diperbarui.",
+    lead: "Ketuk kategori seperti pengasuh mencatat di aplikasi. Ringkasan di sebelahnya langsung berubah.",
     gridLabel: "Kategori catatan cepat",
     tapHint: "Ketuk lagi untuk membatalkan",
     logged: "Tercatat",
@@ -198,11 +209,22 @@ const id: Dictionary = {
     { time: "09.00", category: "sleep", note: "Tidur pagi, nyenyak", by: "Mbak Sri", role: "caregiver" },
     { time: "07.15", category: "meal", note: "Bubur oat & pisang", by: "Ibu Rina", role: "owner" },
   ],
-  pains: {
-    eyebrow: "Terdengar akrab?",
-    title: "Masih mengandalkan grup WhatsApp?",
-    lead: "Kabar kecil yang terlewat bisa jadi kekhawatiran besar. CareLog dibuat untuk merapikannya.",
-    via: "Dengan CareLog",
+  compare: {
+    title: "Dari grup chat ke satu catatan",
+    lead: "Kabar penting di grup chat mudah tenggelam. Di CareLog, setiap kabar punya jam, kategori, dan nama pencatatnya.",
+    sampleLabel: "Contoh percakapan",
+    chatTitle: "Grup Keluarga",
+    chatMembers: "Ibu Rina, Mbak Sri, Nenek",
+    chat: [
+      { from: "Ibu Rina", time: "10.48", text: "Mbak, Alya sudah makan?", mine: true },
+      { from: "Nenek", time: "10.55", text: "(stiker)" },
+      { from: "Mbak Sri", time: "11.20", text: "Sudah bu, tadi pagi" },
+      { from: "Nenek", time: "11.24", text: "(foto)" },
+      { from: "Ibu Rina", time: "12.40", text: "Vitamin D-nya sudah dikasih?", mine: true, match: true },
+      { from: "Nenek", time: "12.41", text: "Lucu sekali cucuku" },
+    ],
+    logTitle: "Hari yang sama di CareLog",
+    matchNote: "Jawabannya sudah tercatat, tanpa perlu bertanya.",
     items: [
       {
         pain: "Kabar penting tenggelam di antara stiker dan foto",
@@ -221,61 +243,76 @@ const id: Dictionary = {
         fix: "Kejadian dicatat khusus dan ditandai jelas, lengkap dengan riwayatnya.",
       },
     ],
-    incidentsTitle: "Pencatatan kejadian",
-    incidentsBody: "Kejadian penting dicatat terpisah, lengkap dengan waktu dan pencatatnya, jadi tidak ada yang terlewat.",
+  },
+  incident: {
+    title: "Kejadian penting, tercatat jelas",
+    lead: "Kejadian penting dicatat terpisah, lengkap dengan waktu dan pencatatnya, jadi tidak ada yang terlewat.",
+    sampleLabel: "Contoh catatan kejadian",
+    kindLabel: "Kejadian",
+    kind: "Jatuh",
+    day: "Kemarin",
+    time: "15.20",
+    note: "Terpeleset di teras saat bermain. Lutut lecet, sudah dibersihkan dan diberi plester.",
+    by: "Mbak Sri",
+    fields: { when: "Kapan", who: "Dicatat oleh", what: "Apa yang terjadi" },
+    typesLabel: "Jenis kejadian",
     incidents: { fall: "Jatuh", injury: "Luka", behavior: "Perilaku" },
   },
   audience: {
-    eyebrow: "Untuk siapa",
-    title: "Dibuat untuk semua yang ikut merawat",
-    lead: "Satu catatan bersama, dengan peran yang jelas untuk setiap orang di tim perawatan.",
+    title: "Satu catatan untuk semua yang ikut merawat",
+    lead: "Setiap orang di tim perawatan punya peran yang jelas.",
     items: [
       {
-        title: "Orang Tua Bekerja",
+        title: "Orang tua bekerja",
         body: "Pantau hari si kecil dari kantor tanpa harus terus bertanya lewat chat.",
         points: ["Ringkasan harian sekilas", "Notifikasi hal penting saja"],
+        imageAlt: "Orang tua di kantor tetap terhubung dengan anak di rumah lewat CareLog",
       },
       {
-        title: "Pengasuh & ART",
-        body: "Mencatat jadi cepat dan jelas, tanpa harus mengetik panjang atau mengirim banyak foto.",
-        points: ["Catat dalam satu ketukan", "Tugas harian yang jelas"],
-      },
-      {
-        title: "Perawat Lansia & Keluarga",
-        body: "Jadwal obat, kondisi kesehatan, dan kejadian penting tercatat rapi untuk seluruh keluarga.",
-        points: ["Riwayat obat dan kesehatan", "Mudah dibagikan ke dokter"],
-      },
-    ],
-  },
-  flow: {
-    eyebrow: "Cara kerja",
-    title: "Empat layar, semua yang Anda butuhkan",
-    lead: "Navigasi sederhana yang mudah dipahami, bahkan untuk yang baru pertama kali memakai aplikasi.",
-    tabs: [
-      { title: "Beranda", body: "Ringkasan hari ini" },
-      { title: "Terawat", body: "Profil & riwayat" },
-      { title: "Tim", body: "Peran & undangan" },
-      { title: "Akun", body: "Bahasa & privasi" },
-    ],
-    rows: [
-      {
-        eyebrow: "Untuk pengasuh",
-        title: "Mencatat dalam hitungan detik",
-        body: "Ikon besar dan jelas, tanpa perlu mengetik panjang. Cocok untuk yang baru pertama memakai aplikasi.",
-        points: ["Satu ketukan per catatan", "Tugas harian yang jelas", "Tetap jalan saat sinyal lemah"],
+        title: "Pengasuh dan ART",
+        body: "Ikon besar dan jelas, tanpa perlu mengetik panjang atau mengirim banyak foto.",
+        points: ["Satu ketukan per catatan", "Tugas harian yang jelas"],
         imageAlt: "Pengasuh mencatat aktivitas harian di CareLog",
       },
       {
-        eyebrow: "Untuk keluarga",
-        title: "Tahu kabarnya tanpa harus bertanya",
-        body: "Buka Beranda, langsung terlihat apa saja yang sudah terjadi hari ini dan siapa yang mencatat.",
-        points: ["Warna berbeda untuk tiap peran", "Riwayat yang bisa ditelusuri", "Notifikasi hanya untuk hal penting"],
+        title: "Perawat lansia dan keluarga",
+        body: "Jadwal obat, kondisi kesehatan, dan kejadian penting tercatat rapi untuk seluruh keluarga.",
+        points: ["Riwayat obat dan kesehatan", "Mudah dibagikan ke dokter"],
         imageAlt: "Keluarga membaca laporan harian dengan tenang",
       },
     ],
   },
+  offline: {
+    title: "Sinyal hilang? Pengasuh tetap bisa mencatat.",
+    lead: "Catatan tersinkron otomatis begitu kembali online.",
+    sampleLabel: "Coba sendiri",
+    goOffline: "Matikan sinyal",
+    goOnline: "Nyalakan sinyal",
+    statusOnline: "Online",
+    statusOffline: "Tanpa sinyal",
+    pending: "Menunggu sinyal",
+    synced: "Tersinkron",
+    entries: [
+      { time: "12.25", category: "activity", note: "Main balok di ruang tamu" },
+      { time: "12.40", category: "meal", note: "Camilan pepaya" },
+    ],
+    privacyTitle: "Data keluarga Anda tetap aman",
+    items: [
+      {
+        title: "Hanya data yang diperlukan",
+        body: "Dari terawat, kami hanya menyimpan foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan.",
+      },
+      {
+        title: "Hanya untuk tim Anda",
+        body: "Data terawat disimpan dengan aman, hanya bisa dilihat tim yang Anda undang, dan tidak pernah tampil publik.",
+      },
+      {
+        title: `Dicadangkan ${backupFrequency.id}`,
+        body: "Satu hari yang buruk tidak menghapus riwayat berbulan-bulan.",
+      },
+    ],
+  },
   steps: {
-    eyebrow: "Mulai sekarang",
     title: "Siap dalam 3 langkah",
     lead: "Tanpa pelatihan, tanpa perangkat baru.",
     items: [
@@ -284,39 +321,15 @@ const id: Dictionary = {
       { title: "Mulai mencatat", body: "Ringkasan pertama sudah bisa Anda baca hari ini." },
     ],
     cta: "Buat Akun Gratis",
-  },
-  privacy: {
-    eyebrow: "Privasi & keamanan data",
-    title: "Data keluarga Anda tetap aman",
-    lead: "Pertanyaan yang selalu muncul: data apa saja yang disimpan, siapa yang bisa melihatnya, dan bagaimana kalau sinyal hilang?",
-    items: [
-      {
-        title: "Hanya data yang diperlukan",
-        body: "Dari terawat, kami hanya menyimpan foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan.",
-      },
-      {
-        title: "Aman dan hanya untuk tim",
-        body: "Data terawat disimpan dengan aman, hanya bisa dilihat tim yang Anda undang, dan tidak pernah tampil publik.",
-      },
-      { title: "Tetap jalan tanpa sinyal", body: "Catatan tersinkron otomatis begitu kembali online." },
-      {
-        title: `Dicadangkan ${backupFrequency.id}`,
-        body: "Satu hari yang buruk tidak menghapus riwayat berbulan-bulan.",
-      },
-    ],
-  },
-  commitments: {
-    eyebrow: "Komitmen kami",
-    title: "Kenapa keluarga bisa tenang memakai CareLog",
-    lead: "Tidak ada syarat tersembunyi. Inilah yang kami pegang.",
-    items: [
-      { title: "Harga terbuka", body: "Tanpa kontrak. Berhenti kapan saja." },
-      { title: "Data milik Anda", body: "Ekspor atau hapus semua catatan kapan pun Anda mau." },
-      { title: "Dibantu dalam Bahasa Indonesia", body: `Tanya langsung ke tim kami lewat ${supportEmail}.` },
+    screensTitle: "Empat layar di aplikasi",
+    screens: [
+      { title: "Beranda", body: "Ringkasan hari ini" },
+      { title: "Terawat", body: "Profil & riwayat" },
+      { title: "Tim", body: "Peran & undangan" },
+      { title: "Akun", body: "Bahasa & privasi" },
     ],
   },
   pricing: {
-    eyebrow: "Harga",
     title: "Mulai gratis, berkembang sesuai kebutuhan",
     lead: "Coba semua fitur inti tanpa biaya. Paket keluarga akan segera hadir.",
     plans: [
@@ -338,9 +351,13 @@ const id: Dictionary = {
         badge: "Segera",
       },
     ],
+    terms: [
+      { title: "Tanpa kontrak", body: "Berhenti kapan saja." },
+      { title: "Data milik Anda", body: "Ekspor atau hapus semua catatan kapan pun Anda mau." },
+      { title: "Dibantu dalam Bahasa Indonesia", body: `Tanya langsung ke tim kami lewat ${supportEmail}.` },
+    ],
   },
   faq: {
-    eyebrow: "Pertanyaan umum",
     title: "Yang sering ditanyakan",
     items: [
       {
@@ -385,7 +402,7 @@ const en: Dictionary = {
       "CareLog replaces messy WhatsApp threads with structured daily care logs for parents, nannies, domestic helpers, and elderly caregivers.",
   },
   nav: {
-    features: "Features",
+    features: "Why CareLog",
     howItWorks: "How It Works",
     audience: "Who It's For",
     pricing: "Pricing",
@@ -398,30 +415,16 @@ const en: Dictionary = {
     skipToContent: "Skip to content",
   },
   hero: {
-    eyebrow: "For families who look after each other",
-    titleLead: "Clear logs, confident caregivers,",
-    titleHighlight: "peace of mind.",
-    lead: "Stop scrolling through hundreds of WhatsApp messages to find out when your child ate or whether Grandma took her medicine. CareLog gathers it all into one clear daily log.",
-    primaryCta: "Try Now",
-    secondaryCta: "See Sample Report",
-    checks: ["Free to start", "No credit card", "Easy for caregivers"],
-    imageAlt: "A parent at work stays connected to their child at home with CareLog",
-    floatMedication: { title: "Medicine given", body: "11:30 · Mbak Sri" },
-    floatMeal: { title: "3x Meal today", body: "Last at 12:10" },
-  },
-  trustStrip: {
-    label: "Why families choose CareLog",
-    items: [
-      "Keeps logging without signal",
-      "Photos only for your team",
-      "Only the data that's needed",
-      "Fully in Bahasa Indonesia",
-    ],
+    title: "Today's care, without scrolling the chat.",
+    lead: "Caregivers log meals, medicine and sleep for your child or parent in one tap. You just read the summary.",
+    primaryCta: "Start Free",
+    secondaryCta: "Try the demo",
+    terms: "Free to start · No credit card · Photos only for your team",
+    sampleLabel: "Sample daily report",
   },
   demo: {
-    eyebrow: "Try it live",
     title: "Log it in one tap",
-    lead: "Tap a category below, just like a caregiver would in the app. The daily summary updates instantly.",
+    lead: "Tap a category just like a caregiver would in the app. The summary beside it updates instantly.",
     gridLabel: "Quick-log categories",
     tapHint: "Tap again to undo",
     logged: "Logged",
@@ -455,11 +458,22 @@ const en: Dictionary = {
     { time: "09:00", category: "sleep", note: "Morning nap, slept well", by: "Mbak Sri", role: "caregiver" },
     { time: "07:15", category: "meal", note: "Oatmeal & banana", by: "Ibu Rina", role: "owner" },
   ],
-  pains: {
-    eyebrow: "Sound familiar?",
-    title: "Still relying on a WhatsApp group?",
-    lead: "A small missed update can turn into a big worry. CareLog is built to keep things clear.",
-    via: "With CareLog",
+  compare: {
+    title: "From a group chat to one log",
+    lead: "Important updates get lost in a group chat. In CareLog, every update has a time, a category and the name of whoever logged it.",
+    sampleLabel: "Sample conversation",
+    chatTitle: "Family Group",
+    chatMembers: "Ibu Rina, Mbak Sri, Grandma",
+    chat: [
+      { from: "Ibu Rina", time: "10:48", text: "Mbak, has Alya eaten?", mine: true },
+      { from: "Grandma", time: "10:55", text: "(sticker)" },
+      { from: "Mbak Sri", time: "11:20", text: "Yes ma'am, this morning" },
+      { from: "Grandma", time: "11:24", text: "(photo)" },
+      { from: "Ibu Rina", time: "12:40", text: "Did she get her vitamin D?", mine: true, match: true },
+      { from: "Grandma", time: "12:41", text: "So cute, my grandchild" },
+    ],
+    logTitle: "The same day in CareLog",
+    matchNote: "The answer is already logged. No need to ask.",
     items: [
       {
         pain: "Important updates get buried under stickers and photos",
@@ -478,61 +492,76 @@ const en: Dictionary = {
         fix: "Incidents are logged separately and clearly flagged, with full history.",
       },
     ],
-    incidentsTitle: "Incident tracking",
-    incidentsBody: "Important incidents are logged separately with the time and who recorded them, so nothing slips through.",
+  },
+  incident: {
+    title: "Incidents, clearly on record",
+    lead: "Important incidents are logged separately with the time and who recorded them, so nothing slips through.",
+    sampleLabel: "Sample incident entry",
+    kindLabel: "Incident",
+    kind: "Fall",
+    day: "Yesterday",
+    time: "15:20",
+    note: "Slipped on the porch while playing. Scraped knee, cleaned and bandaged.",
+    by: "Mbak Sri",
+    fields: { when: "When", who: "Logged by", what: "What happened" },
+    typesLabel: "Incident types",
     incidents: { fall: "Fall", injury: "Injury", behavior: "Behaviour" },
   },
   audience: {
-    eyebrow: "Who it's for",
-    title: "Made for everyone who helps care",
-    lead: "One shared log, with a clear role for every person on the care team.",
+    title: "One log for everyone who helps care",
+    lead: "Every person on the care team has a clear role.",
     items: [
       {
-        title: "Working Parents",
+        title: "Working parents",
         body: "Follow your little one's day from the office without chasing updates over chat.",
         points: ["Daily summary at a glance", "Alerts only for what matters"],
+        imageAlt: "A parent at work stays connected to their child at home with CareLog",
       },
       {
-        title: "Nannies & Domestic Helpers",
-        body: "Logging is quick and clear, with no long messages or endless photos to send.",
-        points: ["One-tap logging", "Clear daily tasks"],
-      },
-      {
-        title: "Elderly Caregivers & Family",
-        body: "Medication schedules, health updates, and incidents are recorded neatly for the whole family.",
-        points: ["Medication and health history", "Easy to share with doctors"],
-      },
-    ],
-  },
-  flow: {
-    eyebrow: "How it works",
-    title: "Four screens, everything you need",
-    lead: "Simple navigation that's easy to grasp, even for first-time app users.",
-    tabs: [
-      { title: "Home", body: "Today's summary" },
-      { title: "Care Recipient", body: "Profile & history" },
-      { title: "Team", body: "Roles & invites" },
-      { title: "Account", body: "Language & privacy" },
-    ],
-    rows: [
-      {
-        eyebrow: "For caregivers",
-        title: "Log it in seconds",
-        body: "Large, clear icons with no long typing. Made for people using an app for the first time.",
-        points: ["One tap per entry", "Clear daily tasks", "Works on a weak signal"],
+        title: "Nannies and domestic helpers",
+        body: "Large, clear icons with no long typing or endless photos to send.",
+        points: ["One tap per entry", "Clear daily tasks"],
         imageAlt: "A caregiver logging daily activities in CareLog",
       },
       {
-        eyebrow: "For family",
-        title: "Know how they're doing without asking",
-        body: "Open Home and see everything that happened today, and who logged it.",
-        points: ["A distinct colour for each role", "Traceable history", "Alerts only for what matters"],
+        title: "Elderly caregivers and family",
+        body: "Medication schedules, health updates and incidents are recorded neatly for the whole family.",
+        points: ["Medication and health history", "Easy to share with doctors"],
         imageAlt: "Family members calmly reading the daily report",
       },
     ],
   },
+  offline: {
+    title: "Lost the signal? Caregivers can still log.",
+    lead: "Entries sync automatically once you're back online.",
+    sampleLabel: "Try it",
+    goOffline: "Turn signal off",
+    goOnline: "Turn signal on",
+    statusOnline: "Online",
+    statusOffline: "No signal",
+    pending: "Waiting for signal",
+    synced: "Synced",
+    entries: [
+      { time: "12:25", category: "activity", note: "Played with blocks in the living room" },
+      { time: "12:40", category: "meal", note: "Papaya snack" },
+    ],
+    privacyTitle: "Your family's data stays safe",
+    items: [
+      {
+        title: "Only the data that's needed",
+        body: "For each care recipient we store only a profile photo, date of birth, gender, weight, and height.",
+      },
+      {
+        title: "Only for your team",
+        body: "Care recipient data is stored securely, visible only to the team you invite, and never shown publicly.",
+      },
+      {
+        title: `Backed up ${backupFrequency.en}`,
+        body: "One bad day won't wipe out months of history.",
+      },
+    ],
+  },
   steps: {
-    eyebrow: "Get started",
     title: "Ready in 3 steps",
     lead: "No training, no new devices.",
     items: [
@@ -541,39 +570,15 @@ const en: Dictionary = {
       { title: "Start logging", body: "You can read your first summary today." },
     ],
     cta: "Create Free Account",
-  },
-  privacy: {
-    eyebrow: "Privacy & data security",
-    title: "Your family's data stays safe",
-    lead: "The questions that always come up: what data is stored, who can see it, and what happens when the signal drops?",
-    items: [
-      {
-        title: "Only the data that's needed",
-        body: "For each care recipient we store only a profile photo, date of birth, gender, weight, and height.",
-      },
-      {
-        title: "Safe and only for your team",
-        body: "Care recipient data is stored securely, visible only to the team you invite, and never shown publicly.",
-      },
-      { title: "Works without signal", body: "Entries sync automatically once you're back online." },
-      {
-        title: `Backed up ${backupFrequency.en}`,
-        body: "One bad day won't wipe out months of history.",
-      },
-    ],
-  },
-  commitments: {
-    eyebrow: "Our commitments",
-    title: "Why families feel at ease with CareLog",
-    lead: "No hidden terms. Here's what we stand by.",
-    items: [
-      { title: "Transparent pricing", body: "No contracts. Cancel any time." },
-      { title: "Your data is yours", body: "Export or delete all your logs whenever you want." },
-      { title: "Support in Bahasa Indonesia", body: `Reach our team directly at ${supportEmail}.` },
+    screensTitle: "Four screens in the app",
+    screens: [
+      { title: "Home", body: "Today's summary" },
+      { title: "Care Recipient", body: "Profile & history" },
+      { title: "Team", body: "Roles & invites" },
+      { title: "Account", body: "Language & privacy" },
     ],
   },
   pricing: {
-    eyebrow: "Pricing",
     title: "Start free, grow when you need to",
     lead: "Try every core feature at no cost. A family plan is coming soon.",
     plans: [
@@ -595,9 +600,13 @@ const en: Dictionary = {
         badge: "Soon",
       },
     ],
+    terms: [
+      { title: "No contracts", body: "Cancel any time." },
+      { title: "Your data is yours", body: "Export or delete all your logs whenever you want." },
+      { title: "Support in Bahasa Indonesia", body: `Reach our team directly at ${supportEmail}.` },
+    ],
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Common questions",
     items: [
       {

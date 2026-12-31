@@ -33,7 +33,7 @@ done
 
 ## Section bands
 
-The page is cream (`band-base`) with tinted moments set via `<Section tone="…">`: `soft` (live demo), `surface` (audience, pricing), `forest` (3 steps), `lavender` (privacy). Bands re-scope tokens (`--card`, `--text`, `--muted`, `--accent`), so components inside need no band-specific styles.
+The page is cream (`band-base`) with tinted moments set via `<Section tone="…">`: `surface` (chat vs log, pricing), `soft` (live demo, audience), `lavender` (offline and privacy), `forest` (3 steps). Bands re-scope tokens (`--card`, `--text`, `--muted`, `--accent`), so components inside need no band-specific styles.
 
 ## Placeholders — replace before launch
 

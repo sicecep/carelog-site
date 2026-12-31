@@ -125,6 +125,9 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
 
+  /* Strong ease-out for UI entrances and press feedback (overrides Tailwind's weak default). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   --radius-input: 16px;
   --radius-entry: 18px;
   --radius-card: 20px;
@@ -180,6 +183,7 @@ html {
   scroll-padding-top: 88px;
 }
 
+/* Reduced motion removes movement but keeps short fades and colour changes. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -187,9 +191,38 @@ html {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
+}
+
+/*
+ * Entrance for content the visitor just caused (a new log entry, a sync badge):
+ * fades in, and slides a few pixels only when motion is welcome.
+ */
+.enter {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@starting-style {
+  .enter {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    .enter {
+      transform: translateY(-4px) scale(0.97);
+    }
+  }
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
 body {
@@ -198,6 +231,11 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
+}
+
+p,
+dd {
+  text-wrap: pretty;
 }
 
 h1,

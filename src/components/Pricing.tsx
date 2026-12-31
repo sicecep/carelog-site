@@ -12,8 +12,8 @@ export function Pricing() {
   const { t } = useLocale();
   return (
     <Section id={SECTION_IDS.pricing} labelledBy="pricing-title" tone="surface">
-      <SectionHeading id="pricing-title" eyebrow={t.pricing.eyebrow} title={t.pricing.title} lead={t.pricing.lead} />
-      <ul className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
+      <SectionHeading id="pricing-title" title={t.pricing.title} lead={t.pricing.lead} />
+      <ul className="mt-10 grid gap-5 md:grid-cols-2">
         {t.pricing.plans.map((plan, i) => {
           const featured = i === 0;
           return (
@@ -46,6 +46,15 @@ export function Pricing() {
           );
         })}
       </ul>
+
+      <dl className="mt-10 grid gap-6 md:grid-cols-3">
+        {t.pricing.terms.map((term) => (
+          <div key={term.title}>
+            <dt className="text-base font-semibold">{term.title}</dt>
+            <dd className="text-base text-muted">{term.body}</dd>
+          </div>
+        ))}
+      </dl>
     </Section>
   );
 }

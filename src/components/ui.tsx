@@ -6,10 +6,10 @@ import { IMAGE_BASE_PATH, READY_IMAGES } from "@/config/images";
 
 /** Shared pill button styles; min-h-14 = 56px touch target. */
 export const buttonPrimary =
-  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-on-accent shadow-soft transition hover:brightness-110 active:scale-[0.98]";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-on-accent shadow-soft transition-[filter,transform] duration-150 ease-out hover:brightness-110 motion-safe:active:scale-[0.97]";
 
 export const buttonSecondary =
-  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold text-accent underline-offset-4 transition hover:underline";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold text-accent underline-offset-4 hover:underline";
 
 /** Card fill comes from `--card`, which each section band sets so cards always stand out. */
 export const cardBase = "rounded-card border border-border bg-card shadow-soft";
@@ -56,26 +56,32 @@ export function Logo() {
   );
 }
 
+/** Section title and optional lead, left-aligned by default to keep the page reading down one edge. */
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   lead,
+  align = "start",
 }: {
   id: string;
-  eyebrow: ReactNode;
   title: string;
   lead?: string;
+  align?: "start" | "center";
 }) {
+  const alignClass = align === "center" ? "mx-auto text-center" : "";
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="flex justify-center text-base font-semibold text-hl-ink">{eyebrow}</p>
-      <h2 id={id} className="mt-2 text-[22px] font-bold sm:text-[28px] lg:text-[32px]">
+    <div className={`max-w-2xl ${alignClass}`}>
+      <h2 id={id} className="text-[26px] font-bold tracking-tight text-balance sm:text-[34px] lg:text-[40px] lg:leading-[1.15]">
         {title}
       </h2>
-      {lead ? <p className="mt-3 text-base text-muted sm:text-lg">{lead}</p> : null}
+      {lead ? <p className="mt-3 text-base text-pretty text-muted sm:text-lg">{lead}</p> : null}
     </div>
   );
+}
+
+/** Small caption marking illustrative content as a sample, not real user data. */
+export function SampleLabel({ children }: { children: ReactNode }) {
+  return <p className="text-base font-medium text-muted">{children}</p>;
 }
 
 /** Pastel tile holding a category icon; always render a text label next to it. */
