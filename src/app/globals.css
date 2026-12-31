@@ -169,6 +169,23 @@
   color: var(--text);
 }
 
+/*
+ * Terracotta band: the brand's signature colour, used once, for the closing call to action.
+ * Text stays dark on terracotta (5.2:1); white on it would fail contrast.
+ */
+.band-terracotta {
+  background: var(--hl);
+  --text: #333630;
+  --muted: #333630;
+  color: var(--text);
+}
+
+.dark .band-terracotta {
+  background: #623e2b;
+  --text: #f8e6dc;
+  --muted: #f8e6dc;
+}
+
 .dark .band-forest {
   background: #26332a;
   --text: #ecede6;
