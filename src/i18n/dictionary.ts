@@ -58,7 +58,11 @@ interface Dictionary {
     lead: string;
     gridLabel: string;
     tapHint: string;
-    logged: string;
+    /** Heading of the quick-options panel for the tapped category. */
+    pickTitle: (category: string) => string;
+    cancel: string;
+    /** Quick options per category, as in the app; one tap on an option saves the entry. */
+    options: Record<CategoryKey, string[]>;
     reset: string;
     summaryTitle: string;
     today: string;
@@ -167,18 +171,30 @@ const id: Dictionary = {
   },
   hero: {
     title: "Tahu kabar di rumah, tanpa scroll grup WA.",
-    lead: "Pengasuh mencatat makan, obat, dan tidur anak atau orang tua Anda cukup dengan sekali ketuk. Anda tinggal baca ringkasannya.",
+    lead: "Pengasuh mencatat makan, obat, dan tidur anak atau orang tua Anda hanya dalam hitungan detik. Anda tinggal baca ringkasannya.",
     primaryCta: "Mulai Gratis",
     secondaryCta: "Coba demonya",
     terms: "Gratis untuk mulai · Tanpa kartu kredit · Foto hanya untuk orang yang Anda undang",
     sampleLabel: "Contoh laporan harian",
   },
   demo: {
-    title: "Cukup sekali ketuk",
-    lead: "Coba ketuk salah satu kategori, seperti pengasuh mencatat di aplikasi. Ringkasan di sebelahnya langsung ikut berubah.",
+    title: "Catat dalam hitungan detik",
+    lead: "Coba seperti pengasuh di aplikasi: ketuk kategori, lalu pilih detailnya. Ringkasan di sebelahnya langsung ikut berubah.",
     gridLabel: "Catat cepat",
-    tapHint: "Ketuk lagi untuk membatalkan",
-    logged: "Tercatat",
+    tapHint: "Ketuk kategori, lalu pilih detailnya",
+    pickTitle: (category) => `${category}: pilih satu`,
+    cancel: "Batal",
+    options: {
+      meal: ["Habis", "Setengah", "Sedikit", "Tidak mau makan"],
+      medication: ["Sudah diberikan", "Ditunda", "Ditolak"],
+      activity: ["Main di dalam", "Main di luar", "Mandi", "Jalan-jalan"],
+      sleep: ["Tidur nyenyak", "Tidur sebentar", "Susah tidur"],
+      diaper: ["Basah", "Kotor", "Basah dan kotor"],
+      mood: ["Ceria", "Tenang", "Rewel", "Sedih"],
+      health: ["Sehat", "Demam", "Batuk atau pilek", "Sakit perut"],
+      learning: ["Membaca", "Menggambar", "Bernyanyi"],
+      notes: ["Stok popok menipis", "Ada tamu datang", "Pesan untuk keluarga"],
+    },
     reset: "Ulangi demo",
     summaryTitle: "Ringkasan hari ini",
     today: "Hari ini",
@@ -272,7 +288,7 @@ const id: Dictionary = {
       {
         title: "Pengasuh dan ART",
         body: "Tombolnya besar dan jelas. Tidak perlu mengetik panjang atau mengirim banyak foto.",
-        points: ["Satu ketukan untuk satu catatan", "Tugas harian yang jelas"],
+        points: ["Ketuk kategori, pilih detail", "Tugas harian yang jelas"],
         imageAlt: "Pengasuh mencatat kegiatan harian di CareLog",
       },
       {
@@ -418,18 +434,30 @@ const en: Dictionary = {
   },
   hero: {
     title: "Today's care, without scrolling the chat.",
-    lead: "Caregivers log meals, medicine and sleep for your child or parent in one tap. You just read the summary.",
+    lead: "Caregivers log meals, medicine and sleep for your child or parent in seconds. You just read the summary.",
     primaryCta: "Start Free",
     secondaryCta: "Try the demo",
     terms: "Free to start · No credit card · Photos only for your team",
     sampleLabel: "Sample daily report",
   },
   demo: {
-    title: "Log it in one tap",
-    lead: "Tap a category just like a caregiver would in the app. The summary beside it updates instantly.",
+    title: "Log it in seconds",
+    lead: "Try it like a caregiver would in the app: tap a category, then pick the detail. The summary beside it updates instantly.",
     gridLabel: "Quick-log categories",
-    tapHint: "Tap again to undo",
-    logged: "Logged",
+    tapHint: "Tap a category, then pick the detail",
+    pickTitle: (category) => `${category}: pick one`,
+    cancel: "Cancel",
+    options: {
+      meal: ["Ate it all", "Ate half", "Ate a little", "Refused to eat"],
+      medication: ["Given", "Postponed", "Refused"],
+      activity: ["Played indoors", "Played outside", "Bath time", "Went for a walk"],
+      sleep: ["Slept well", "Short nap", "Trouble sleeping"],
+      diaper: ["Wet", "Dirty", "Wet and dirty"],
+      mood: ["Cheerful", "Calm", "Fussy", "Sad"],
+      health: ["Feeling well", "Fever", "Cough or cold", "Tummy ache"],
+      learning: ["Reading", "Drawing", "Singing"],
+      notes: ["Diapers running low", "A visitor came", "Message for the family"],
+    },
     reset: "Reset demo",
     summaryTitle: "Today's summary",
     today: "Today",
@@ -522,7 +550,7 @@ const en: Dictionary = {
       {
         title: "Nannies and domestic helpers",
         body: "Large, clear icons with no long typing or endless photos to send.",
-        points: ["One tap per entry", "Clear daily tasks"],
+        points: ["Tap a category, pick a detail", "Clear daily tasks"],
         imageAlt: "A caregiver logging daily activities in CareLog",
       },
       {
