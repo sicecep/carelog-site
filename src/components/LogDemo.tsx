@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, RotateCcw } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Check, RotateCcw, X } from "lucide-react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORY_KEYS, type CategoryKey } from "@/i18n/dictionary";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { CATEGORY_STYLES } from "./categories";
@@ -10,31 +10,62 @@ import { SECTION_IDS } from "./Header";
 import { cardBase, ICON_STROKE, Section, SectionHeading } from "./ui";
 
 const MAX_RECENT_ENTRIES = 5;
+const PICKER_ID = "demo-quick-options";
+
+/** An entry the visitor logged in this session; the note is the option they picked. */
+interface DemoEntry {
+  id: number;
+  category: CategoryKey;
+  optionIndex: number;
+}
 
 export function LogDemo() {
   const { t } = useLocale();
-  // Categories the visitor tapped in this session; each adds one entry to today's log.
-  const [selected, setSelected] = useState<CategoryKey[]>([]);
+  const [logged, setLogged] = useState<DemoEntry[]>([]);
+  // The category whose quick options are open, as in the app after tapping a tile.
+  const [picking, setPicking] = useState<CategoryKey | null>(null);
+  const nextId = useRef(0);
+  const pickerHeading = useRef<HTMLHeadingElement>(null);
+  const tiles = useRef<Partial<Record<CategoryKey, HTMLButtonElement | null>>>({});
+
+  // Move focus to the options so keyboard and screen-reader users land on the next step.
+  useEffect(() => {
+    if (picking) pickerHeading.current?.focus();
+  }, [picking]);
 
   const counts = useMemo(() => {
     const result = Object.fromEntries(CATEGORY_KEYS.map((key) => [key, 0])) as Record<CategoryKey, number>;
     for (const entry of t.seedEntries) result[entry.category] += 1;
-    for (const key of selected) result[key] += 1;
+    for (const entry of logged) result[entry.category] += 1;
     return result;
-  }, [t.seedEntries, selected]);
+  }, [t.seedEntries, logged]);
 
   const total = CATEGORY_KEYS.reduce((sum, key) => sum + counts[key], 0);
   const loggedCategories = CATEGORY_KEYS.filter((key) => counts[key] > 0);
+  const loggedNow = new Set(logged.map((entry) => entry.category));
 
-  const toggle = (key: CategoryKey) =>
-    setSelected((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [key, ...prev]));
+  // Closing the options returns focus to the tile that opened them.
+  const close = (category: CategoryKey) => {
+    setPicking(null);
+    tiles.current[category]?.focus();
+  };
+
+  const save = (category: CategoryKey, optionIndex: number) => {
+    setLogged((prev) => [{ id: nextId.current++, category, optionIndex }, ...prev]);
+    close(category);
+  };
+
+  const reset = () => {
+    setLogged([]);
+    setPicking(null);
+  };
 
   const recent = [
-    ...selected.map((category) => ({
-      id: `new-${category}`,
+    ...logged.map((entry) => ({
+      id: `new-${entry.id}`,
       time: t.demo.justNow,
-      category,
-      note: t.demo.logged,
+      category: entry.category,
+      note: t.demo.options[entry.category][entry.optionIndex],
       by: t.demo.you,
       role: "owner" as const,
     })),
@@ -52,8 +83,8 @@ export function LogDemo() {
             <h3 className="text-lg font-semibold sm:text-xl">{t.demo.gridLabel}</h3>
             <button
               type="button"
-              onClick={() => setSelected([])}
-              disabled={selected.length === 0}
+              onClick={reset}
+              disabled={logged.length === 0 && picking === null}
               className="inline-flex min-h-12 items-center gap-2 rounded-full px-4 text-base font-medium text-accent transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent"
             >
               <RotateCcw aria-hidden="true" size={18} strokeWidth={ICON_STROKE} />
@@ -66,26 +97,30 @@ export function LogDemo() {
             {CATEGORY_KEYS.map((key) => {
               const { icon: Icon, tint, ink } = CATEGORY_STYLES[key];
               const label = t.categories[key];
-              const active = selected.includes(key);
+              const open = picking === key;
+              const done = loggedNow.has(key);
               return (
                 <li key={key}>
                   <button
+                    ref={(node) => {
+                      tiles.current[key] = node;
+                    }}
                     type="button"
-                    aria-pressed={active}
+                    aria-expanded={open}
+                    aria-controls={open ? PICKER_ID : undefined}
                     aria-label={t.demo.tileLabel(label, counts[key])}
-                    onClick={() => toggle(key)}
+                    onClick={() => setPicking(open ? null : key)}
                     style={{
-                      // Signal 1: full tint when selected; a lighter wash of it otherwise
+                      // Full tint while open or once logged; a lighter wash of it otherwise
                       // (text contrast only increases, so AA holds in both states).
-                      backgroundColor: active ? tint : `color-mix(in srgb, ${tint} 45%, var(--surface))`,
+                      backgroundColor: open || done ? tint : `color-mix(in srgb, ${tint} 45%, var(--surface))`,
                       color: ink,
-                      // Signal 2: ring in the category ink when selected.
-                      boxShadow: active ? `inset 0 0 0 3px ${ink}` : undefined,
+                      // Ring in the category ink while its options are open.
+                      boxShadow: open ? `inset 0 0 0 3px ${ink}` : undefined,
                     }}
                     className="relative flex aspect-square w-full flex-col items-center justify-center gap-2 rounded-entry p-2 text-center transition active:scale-[0.97]"
                   >
-                    {active ? (
-                      // Signal 3: checkmark badge.
+                    {done ? (
                       <span
                         aria-hidden="true"
                         className="absolute top-2 right-2 inline-flex size-6 items-center justify-center rounded-full"
@@ -101,6 +136,15 @@ export function LogDemo() {
               );
             })}
           </ul>
+
+          {picking ? (
+            <QuickOptions
+              category={picking}
+              headingRef={pickerHeading}
+              onPick={(optionIndex) => save(picking, optionIndex)}
+              onCancel={() => close(picking)}
+            />
+          ) : null}
         </div>
 
         {/* Daily summary */}
@@ -154,5 +198,53 @@ export function LogDemo() {
         </div>
       </div>
     </Section>
+  );
+}
+
+/** The options sheet the app shows after a category tap; one more tap saves the entry. */
+function QuickOptions({
+  category,
+  headingRef,
+  onPick,
+  onCancel,
+}: {
+  category: CategoryKey;
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  onPick: (optionIndex: number) => void;
+  onCancel: () => void;
+}) {
+  const { t } = useLocale();
+  const { icon: Icon, tint, ink } = CATEGORY_STYLES[category];
+  return (
+    <div id={PICKER_ID} className="enter mt-4 rounded-entry p-4" style={{ backgroundColor: tint, color: ink }}>
+      <div className="flex items-center justify-between gap-3">
+        <h4 ref={headingRef} tabIndex={-1} className="flex items-center gap-2 text-lg font-semibold">
+          <Icon aria-hidden="true" size={22} strokeWidth={ICON_STROKE} />
+          {t.demo.pickTitle(t.categories[category])}
+        </h4>
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label={t.demo.cancel}
+          className="inline-flex size-12 shrink-0 items-center justify-center rounded-full transition hover:bg-surface/60"
+        >
+          <X aria-hidden="true" size={22} strokeWidth={ICON_STROKE} />
+        </button>
+      </div>
+      <ul className="mt-3 grid grid-cols-2 gap-2">
+        {t.demo.options[category].map((option, i) => (
+          <li key={option}>
+            <button
+              type="button"
+              onClick={() => onPick(i)}
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-input bg-surface px-3 py-2 text-center text-base leading-tight font-semibold transition active:scale-[0.97]"
+              style={{ color: ink }}
+            >
+              {option}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
