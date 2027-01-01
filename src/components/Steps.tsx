@@ -26,10 +26,10 @@ export function Steps() {
 
         <ol className="flex flex-col gap-3">
           {s.items.map((item, i) => (
-            <li key={item.title} className="flex gap-5 rounded-card border border-border bg-card p-5 sm:p-6">
+            <li key={item.title} className="flex items-center gap-6 rounded-card border border-border bg-card p-5 sm:p-6">
               <span
                 aria-hidden="true"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-accent font-heading text-lg font-bold text-on-accent"
+                className="w-12 shrink-0 text-center font-heading text-[56px] leading-none font-bold text-hl tabular-nums sm:w-16 sm:text-[72px]"
               >
                 {i + 1}
               </span>
