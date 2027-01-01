@@ -27,6 +27,8 @@
 
   --hl-soft: #f8e6dc;
   --hl-ink: #9a5536;
+  /* Text on the terracotta fill (5.2:1); white on it would fail contrast. */
+  --on-hl: #333630;
   --lavender: #d9d4e8;
   --lavender-soft: #ece8f4;
   --lavender-ink: #4a3f73;
@@ -114,6 +116,7 @@
   --color-hl: var(--hl);
   --color-hl-soft: var(--hl-soft);
   --color-hl-ink: var(--hl-ink);
+  --color-on-hl: var(--on-hl);
   --color-lavender: var(--lavender);
   --color-lavender-soft: var(--lavender-soft);
   --color-lavender-ink: var(--lavender-ink);
@@ -130,9 +133,9 @@
 
   --radius-input: 16px;
   --radius-entry: 18px;
-  --radius-card: 20px;
-  --radius-summary: 22px;
-  --radius-recipient: 24px;
+  --radius-card: 28px;
+  --radius-summary: 32px;
+  --radius-recipient: 32px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -167,6 +170,63 @@
   --border: rgb(255 255 255 / 0.14);
   --shadow-soft: none;
   color: var(--text);
+}
+
+/*
+ * Category bands: whole sections take a category tint, so the page is colour-blocked
+ * by what the app logs. Secondary text uses the category ink (≥ 4.5:1 on its tint).
+ */
+.band-meal,
+.band-activity,
+.band-health,
+.band-sleep {
+  --card: var(--surface);
+  color: var(--text);
+}
+
+.band-meal {
+  background: var(--tint-meal);
+  --muted: var(--ink-meal);
+}
+
+.band-activity {
+  background: var(--tint-activity);
+  --muted: var(--ink-activity);
+}
+
+.band-health {
+  background: var(--tint-health);
+  --muted: var(--ink-health);
+}
+
+.band-sleep {
+  background: var(--tint-sleep);
+  --muted: var(--ink-sleep);
+}
+
+/*
+ * Light surface inside a dark band (the hero phone): restores the page tokens
+ * that the band overrode, so entries read as they do elsewhere.
+ */
+.surface-reset {
+  --text: #333630;
+  --muted: #63655d;
+  --accent: #34483b;
+  --on-accent: #ffffff;
+  --card: #ffffff;
+  --border: #ece9e0;
+  --hl-ink: #9a5536;
+  color: var(--text);
+}
+
+.dark .surface-reset {
+  --text: #ecede6;
+  --muted: #a9aba2;
+  --accent: #a8b7a0;
+  --on-accent: #1a231d;
+  --card: #1d221e;
+  --border: #2c322d;
+  --hl-ink: #f8e6dc;
 }
 
 /*

@@ -4,9 +4,11 @@ import { CircleCheck, Clock, DatabaseBackup, Lock, RotateCcw, ShieldCheck, Wifi,
 import { useState } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { Entry } from "./Entry";
-import { ICON_STROKE, SampleLabel, Section, SectionHeading } from "./ui";
+import { ICON_STROKE, IconTile, SampleLabel, Section, SectionHeading } from "./ui";
 
 const PRIVACY_ICONS: LucideIcon[] = [ShieldCheck, Lock, DatabaseBackup];
+
+const LEAD_TILE_STYLE = { backgroundColor: "var(--ink-sleep)", color: "var(--tint-sleep)" };
 
 type SignalState = "online" | "offline" | "synced";
 
@@ -86,23 +88,34 @@ export function Offline() {
   const { t } = useLocale();
   const o = t.offline;
   return (
-    <Section labelledBy="offline-title">
+    <Section labelledBy="offline-title" tone="sleep">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
         <SectionHeading id="offline-title" title={o.title} lead={o.lead} />
         <SignalDemo />
       </div>
 
       <h3 className="mt-16 text-[22px] font-bold tracking-tight sm:text-[26px]">{o.privacyTitle}</h3>
-      <dl className="mt-6 grid gap-8 md:grid-cols-3">
+      {/*
+        Bento: the first point leads as a tall, solid lavender tile (ink and tint swapped,
+        which keeps ≥ 7:1 in both themes); the other two stack beside it.
+      */}
+      <dl className="mt-6 grid gap-4 md:grid-cols-2">
         {o.items.map((item, i) => {
           const Icon = PRIVACY_ICONS[i];
+          const lead = i === 0;
           return (
-            <div key={item.title}>
-              <dt className="flex items-center gap-2 text-lg font-semibold">
-                <Icon aria-hidden="true" size={20} strokeWidth={ICON_STROKE} className="shrink-0 text-lavender-ink" />
+            <div
+              key={item.title}
+              className={`flex flex-col rounded-card p-6 shadow-soft sm:p-8 ${lead ? "md:row-span-2 md:justify-between" : "bg-card"}`}
+              style={lead ? LEAD_TILE_STYLE : undefined}
+            >
+              <dt
+                className={`flex flex-col ${lead ? "gap-10 font-heading text-[24px] font-bold tracking-tight sm:text-[30px]" : "gap-4 text-lg font-semibold"}`}
+              >
+                <IconTile icon={Icon} tint="var(--tint-sleep)" ink="var(--ink-sleep)" size={lead ? "md" : "sm"} />
                 {item.title}
               </dt>
-              <dd className="mt-1 text-base text-muted">{item.body}</dd>
+              <dd className={`mt-2 ${lead ? "text-base sm:text-lg" : "text-base text-muted"}`}>{item.body}</dd>
             </div>
           );
         })}

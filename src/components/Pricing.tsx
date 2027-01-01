@@ -5,6 +5,13 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { SECTION_IDS } from "./Header";
 import { ICON_STROKE, Section, SectionHeading, buttonPrimary, cardBase } from "./ui";
 
+/** Category tints cycled across the commitment tiles; ink on tint is ≥ 4.5:1. */
+const TERM_TINTS = [
+  { tint: "var(--tint-meal)", ink: "var(--ink-meal)" },
+  { tint: "var(--tint-learning)", ink: "var(--ink-learning)" },
+  { tint: "var(--tint-activity)", ink: "var(--ink-activity)" },
+];
+
 const buttonOutline =
   "inline-flex min-h-14 items-center justify-center rounded-full border-2 border-accent px-7 text-base font-semibold text-accent transition hover:bg-accent-soft";
 
@@ -47,13 +54,16 @@ export function Pricing() {
         })}
       </ul>
 
-      <dl className="mt-10 grid gap-6 md:grid-cols-3">
-        {t.pricing.terms.map((term) => (
-          <div key={term.title}>
-            <dt className="text-base font-semibold">{term.title}</dt>
-            <dd className="text-base text-muted">{term.body}</dd>
-          </div>
-        ))}
+      <dl className="mt-5 grid gap-4 md:grid-cols-3">
+        {t.pricing.terms.map((term, i) => {
+          const { tint, ink } = TERM_TINTS[i % TERM_TINTS.length];
+          return (
+            <div key={term.title} className="rounded-card p-6" style={{ backgroundColor: tint, color: ink }}>
+              <dt className="text-lg font-semibold">{term.title}</dt>
+              <dd className="mt-1 text-base">{term.body}</dd>
+            </div>
+          );
+        })}
       </dl>
     </Section>
   );

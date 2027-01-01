@@ -83,7 +83,7 @@ export function Compare() {
   const { t } = useLocale();
   const c = t.compare;
   return (
-    <Section id={SECTION_IDS.features} labelledBy="compare-title">
+    <Section id={SECTION_IDS.features} labelledBy="compare-title" tone="activity">
       <SectionHeading id="compare-title" title={c.title} lead={c.lead} />
 
       <div className="mt-10">

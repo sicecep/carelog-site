@@ -8,13 +8,27 @@ import { IMAGE_BASE_PATH, READY_IMAGES } from "@/config/images";
 export const buttonPrimary =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-7 text-base font-semibold text-on-accent shadow-soft transition-[filter,transform] duration-150 ease-out hover:brightness-110 motion-safe:active:scale-[0.97]";
 
+/** Terracotta pill for the hero, where the forest band needs a warm contrast. */
+export const buttonWarm =
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-hl px-7 text-base font-semibold text-on-hl shadow-soft transition-[filter,transform] duration-150 ease-out hover:brightness-105 motion-safe:active:scale-[0.97]";
+
 export const buttonSecondary =
   "inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-5 text-base font-semibold text-accent underline-offset-4 hover:underline";
 
 /** Card fill comes from `--card`, which each section band sets so cards always stand out. */
 export const cardBase = "rounded-card border border-border bg-card shadow-soft";
 
-export type BandTone = "base" | "surface" | "soft" | "lavender" | "forest" | "terracotta";
+export type BandTone =
+  | "base"
+  | "surface"
+  | "soft"
+  | "lavender"
+  | "forest"
+  | "terracotta"
+  | "meal"
+  | "activity"
+  | "health"
+  | "sleep";
 
 const BAND_CLASS: Record<BandTone, string> = {
   base: "band-base",
@@ -23,6 +37,10 @@ const BAND_CLASS: Record<BandTone, string> = {
   lavender: "band-lavender",
   forest: "band-forest",
   terracotta: "band-terracotta",
+  meal: "band-meal",
+  activity: "band-activity",
+  health: "band-health",
+  sleep: "band-sleep",
 };
 
 /** Full-width section band with a centred content column. */

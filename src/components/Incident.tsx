@@ -17,7 +17,7 @@ export function Incident() {
   ];
 
   return (
-    <Section labelledBy="incident-title">
+    <Section labelledBy="incident-title" tone="health">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
         <div>
           <SectionHeading id="incident-title" title={c.title} lead={c.lead} />
