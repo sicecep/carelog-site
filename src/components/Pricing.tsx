@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { SUPPORT_EMAIL } from "@/config/site";
+import { OPERATOR } from "@/config/site";
 import { SECTION_IDS } from "./Header";
 import { ICON_STROKE, Section, SectionHeading, buttonPrimary, cardBase } from "./ui";
 
@@ -18,7 +18,7 @@ const buttonOutline =
 
 /** Plans that aren't live yet open a pre-filled email; live plans go to sign-up. */
 function planHref(notifySubject?: string) {
-  return notifySubject ? `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(notifySubject)}` : "#top";
+  return notifySubject ? `mailto:${OPERATOR.supportEmail}?subject=${encodeURIComponent(notifySubject)}` : "#top";
 }
 
 export function Pricing() {

@@ -1,5 +1,4 @@
-import { PLACEHOLDERS } from "@/config/placeholders";
-import { DATA_POLICY, SUPPORT_EMAIL } from "@/config/site";
+import { DATA_POLICY, OPERATOR } from "@/config/site";
 
 export const LOCALES = ["id", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -149,8 +148,7 @@ interface Dictionary {
   imagePlaceholder: string;
 }
 
-const { companyName } = PLACEHOLDERS;
-const supportEmail = SUPPORT_EMAIL;
+const { name: operatorName, supportEmail } = OPERATOR;
 const { backupFrequency } = DATA_POLICY;
 
 const id: Dictionary = {
@@ -408,11 +406,11 @@ const id: Dictionary = {
   footer: {
     tagline: "Catatan harian yang rapi, untuk keluarga yang saling menjaga.",
     product: "Produk",
-    company: "Perusahaan",
+    company: "Pengelola",
     legal: "Legal",
     privacy: "Kebijakan Privasi",
     terms: "Syarat & Ketentuan",
-    rights: (year) => `© ${year} ${companyName} · Carelog.id`,
+    rights: (year) => `© ${year} ${operatorName} · Carelog.id`,
   },
   imagePlaceholder: "Gambar segera hadir",
 };
@@ -670,11 +668,11 @@ const en: Dictionary = {
   footer: {
     tagline: "Clear daily care logs, for families who look after each other.",
     product: "Product",
-    company: "Company",
+    company: "Operated by",
     legal: "Legal",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
-    rights: (year) => `© ${year} ${companyName} · Carelog.id`,
+    rights: (year) => `© ${year} ${operatorName} · Carelog.id`,
   },
   imagePlaceholder: "Image coming soon",
 };
