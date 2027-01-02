@@ -7,3 +7,10 @@ export const DATA_POLICY = {
   /** Days until data is permanently erased after account or recipient deletion. */
   deletionPeriodDays: 30,
 } as const;
+
+/** Who runs CareLog. Shown in the footer and the legal pages. */
+export const OPERATOR = {
+  name: "S.H Team",
+  city: "Jakarta, Indonesia",
+  supportEmail: "hello@carelog.id",
+} as const;

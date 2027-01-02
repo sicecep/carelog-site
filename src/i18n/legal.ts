@@ -1,5 +1,5 @@
 import { PLACEHOLDERS } from "@/config/placeholders";
-import { DATA_POLICY } from "@/config/site";
+import { DATA_POLICY, OPERATOR } from "@/config/site";
 import type { Locale } from "./dictionary";
 
 /**
@@ -34,7 +34,8 @@ export interface LegalUi {
   draftNotice: string;
 }
 
-const { companyName, supportEmail, legalEffectiveDate } = PLACEHOLDERS;
+const { legalEffectiveDate } = PLACEHOLDERS;
+const { name: operatorName, supportEmail } = OPERATOR;
 const { backupFrequency, deletionPeriodDays } = DATA_POLICY;
 
 const RECIPIENT_DATA_ID = "foto profil, tanggal lahir, jenis kelamin, berat badan, dan tinggi badan";
@@ -179,7 +180,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
         {
           id: "kontak",
           title: "Hubungi kami",
-          blocks: [`Ada pertanyaan soal privasi? Kirim email ke ${supportEmail}. CareLog dikelola oleh ${companyName}.`],
+          blocks: [`Ada pertanyaan soal privasi? Kirim email ke ${supportEmail}. CareLog dikelola oleh ${operatorName}.`],
         },
       ],
     },
@@ -309,7 +310,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
         {
           id: "kontak",
           title: "Contact us",
-          blocks: [`Questions about privacy? Email us at ${supportEmail}. CareLog is operated by ${companyName}.`],
+          blocks: [`Questions about privacy? Email us at ${supportEmail}. CareLog is operated by ${operatorName}.`],
         },
       ],
     },
@@ -334,7 +335,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
           id: "tentang",
           title: "Tentang CareLog",
           blocks: [
-            `CareLog adalah aplikasi untuk mencatat perawatan harian anak atau lansia bersama pengasuh dan keluarga. CareLog dikelola oleh ${companyName}.`,
+            `CareLog adalah aplikasi untuk mencatat perawatan harian anak atau lansia bersama pengasuh dan keluarga. CareLog dikelola oleh ${operatorName}.`,
           ],
         },
         {
@@ -474,7 +475,7 @@ export const legalDocs: Record<LegalDocKey, Record<Locale, LegalDoc>> = {
           id: "tentang",
           title: "About CareLog",
           blocks: [
-            `CareLog is an app for logging the daily care of a child or elder together with caregivers and family. CareLog is operated by ${companyName}.`,
+            `CareLog is an app for logging the daily care of a child or elder together with caregivers and family. CareLog is operated by ${operatorName}.`,
           ],
         },
         {
