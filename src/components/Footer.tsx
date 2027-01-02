@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { PLACEHOLDERS } from "@/config/placeholders";
+import { SUPPORT_EMAIL } from "@/config/site";
 import { homeSection, ROUTES } from "@/config/routes";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { SECTION_IDS } from "./Header";
@@ -47,7 +48,12 @@ export function Footer({ year }: { year: number }) {
           <address className="mt-3 flex flex-col gap-2 text-base text-muted not-italic">
             <span>{PLACEHOLDERS.companyName}</span>
             <span>{PLACEHOLDERS.companyAddress}</span>
-            <span>{PLACEHOLDERS.supportEmail}</span>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className={`${linkClass} w-fit underline decoration-1 underline-offset-4`}
+            >
+              {SUPPORT_EMAIL}
+            </a>
           </address>
         </div>
         <nav aria-label={t.footer.legal}>

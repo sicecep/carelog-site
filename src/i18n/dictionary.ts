@@ -1,5 +1,5 @@
 import { PLACEHOLDERS } from "@/config/placeholders";
-import { DATA_POLICY } from "@/config/site";
+import { DATA_POLICY, SUPPORT_EMAIL } from "@/config/site";
 
 export const LOCALES = ["id", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -129,6 +129,8 @@ interface Dictionary {
       body: string;
       features: string[];
       cta: string;
+      /** Subject line for the pre-filled email when the plan isn't available yet. */
+      notifySubject?: string;
       badge?: string;
     }[];
     terms: TitledItem[];
@@ -147,7 +149,8 @@ interface Dictionary {
   imagePlaceholder: string;
 }
 
-const { companyName, supportEmail } = PLACEHOLDERS;
+const { companyName } = PLACEHOLDERS;
+const supportEmail = SUPPORT_EMAIL;
 const { backupFrequency } = DATA_POLICY;
 
 const id: Dictionary = {
@@ -366,6 +369,7 @@ const id: Dictionary = {
         body: "Untuk keluarga yang merawat lebih dari satu orang, atau punya beberapa pengasuh.",
         features: ["Beberapa anak atau orang tua sekaligus", "Laporan mingguan yang siap dibagikan", "Ekspor untuk dokter"],
         cta: "Kabari Saya",
+        notifySubject: "Kabari saya saat Keluarga Plus tersedia",
         badge: "Segera",
       },
     ],
@@ -627,6 +631,7 @@ const en: Dictionary = {
         body: "For families with more than one care recipient or several caregivers.",
         features: ["Multiple care recipients", "Shareable weekly reports", "Export for doctors"],
         cta: "Notify Me",
+        notifySubject: "Notify me when Family Plus launches",
         badge: "Soon",
       },
     ],
