@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { OPERATOR } from "@/config/site";
 import { SECTION_IDS } from "./Header";
 import { ICON_STROKE, Section, SectionHeading, buttonPrimary, cardBase } from "./ui";
 
@@ -14,6 +15,11 @@ const TERM_TINTS = [
 
 const buttonOutline =
   "inline-flex min-h-14 items-center justify-center rounded-full border-2 border-accent px-7 text-base font-semibold text-accent transition hover:bg-accent-soft";
+
+/** Plans that aren't live yet open a pre-filled email; live plans go to sign-up. */
+function planHref(notifySubject?: string) {
+  return notifySubject ? `mailto:${OPERATOR.supportEmail}?subject=${encodeURIComponent(notifySubject)}` : "#top";
+}
 
 export function Pricing() {
   const { t } = useLocale();
@@ -46,7 +52,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <a href="#top" className={`mt-8 ${featured ? buttonPrimary : buttonOutline}`}>
+              <a href={planHref(plan.notifySubject)} className={`mt-8 ${featured ? buttonPrimary : buttonOutline}`}>
                 {plan.cta}
               </a>
             </li>
